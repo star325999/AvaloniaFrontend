@@ -1,0 +1,117 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:AvaloniaFrontend.Controls"
+             xmlns:dockCore="using:Dock.Model.Core"
+             x:Class="AvaloniaFrontend.App" RequestedThemeVariant="Light">
+  <Application.Resources>
+    <local:VerticalDockTitleConverter x:Key="VerticalDockTitle" />
+    <x:String x:Key="DragPreviewControlDockString">停靠</x:String>
+    <x:String x:Key="DragPreviewControlFloatString">浮动</x:String>
+    <x:String x:Key="DocumentTabStripItemFloatString">浮动</x:String>
+    <x:String x:Key="DocumentTabStripItemCloseString">关闭</x:String>
+    <x:String x:Key="DocumentTabStripItemNewHorizontalDockString">左右分栏</x:String>
+    <x:String x:Key="DocumentTabStripItemNewVerticalDockString">上下分栏</x:String>
+    <x:String x:Key="ToolChromeControlFloatString">浮动</x:String>
+    <x:String x:Key="ToolChromeControlDockString">停靠</x:String>
+    <x:String x:Key="ToolChromeControlAutoHideString">自动隐藏</x:String>
+    <x:String x:Key="ToolChromeControlDockAsDocumentString">停靠为标签页</x:String>
+    <x:String x:Key="ToolChromeControlCloseString">关闭</x:String>
+    <x:String x:Key="ToolPinItemControlShowString">展开</x:String>
+    <x:String x:Key="ToolPinItemControlCloseString">关闭</x:String>
+    <SolidColorBrush x:Key="WorkspaceBrush">#E6EDF4</SolidColorBrush>
+    <SolidColorBrush x:Key="SurfaceBrush">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="CommandBrush">#F1F5F9</SolidColorBrush>
+    <SolidColorBrush x:Key="HeadingBrush">#E4EDF6</SolidColorBrush>
+    <SolidColorBrush x:Key="DividerBrush">#C6D4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="TextBrush">#162B40</SolidColorBrush>
+    <SolidColorBrush x:Key="MutedBrush">#526A80</SolidColorBrush>
+    <SolidColorBrush x:Key="AccentBrush">#185B9D</SolidColorBrush>
+    <SolidColorBrush x:Key="ImageBrush">#131E2D</SolidColorBrush>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <DockFluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{StaticResource WorkspaceBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI, sans-serif" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="Border.bar">
+      <Setter Property="Background" Value="{StaticResource CommandBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="7,4" />
+    </Style>
+    <Style Selector="Border.pane">
+      <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Border.caption">
+      <Setter Property="Background" Value="{StaticResource HeadingBrush}" />
+      <Setter Property="Padding" Value="9,5" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+    </Style>
+    <Style Selector="ToolPinItemControl[Orientation=Vertical]" x:DataType="dockCore:IDockable">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <DockableControl TrackingMode="Pinned">
+            <Border DockProperties.IsDragArea="True" DockProperties.IsDropArea="True" DockProperties.IsDockTarget="True"
+                    DockProperties.ShowDockIndicatorOnly="True" DockProperties.IndicatorDockOperation="Fill">
+              <Button Width="29" Padding="3,8" HorizontalContentAlignment="Center"
+                      Background="{StaticResource HeadingBrush}" BorderBrush="{StaticResource DividerBrush}"
+                      Command="{Binding Owner.Factory.TogglePreviewPinnedDockable}" CommandParameter="{Binding}"
+                      ToolTip.Tip="{Binding Title}" ContextMenu="{TemplateBinding PinContextMenu}">
+                <TextBlock Text="{Binding Title, Converter={StaticResource VerticalDockTitle}}" TextAlignment="Center" LineHeight="15" />
+              </Button>
+            </Border>
+          </DockableControl>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToolChromeControl /template/ Button#PART_PinButton">
+      <Setter Property="ToolTip.Tip" Value="切换钉住" />
+    </Style>
+    <Style Selector="ToolChromeControl /template/ Button#PART_CloseButton">
+      <Setter Property="ToolTip.Tip" Value="关闭" />
+    </Style>
+    <Style Selector="Border.status">
+      <Setter Property="Background" Value="{StaticResource CommandBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Padding" Value="9,4" />
+    </Style>
+    <Style Selector="Button.tool">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="7,3" />
+      <Setter Property="MinHeight" Value="26" />
+      <Setter Property="MinWidth" Value="28" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="TabControl">
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="GridSplitter">
+      <Setter Property="Background" Value="{StaticResource DividerBrush}" />
+    </Style>
+    <Style Selector="DataGrid">
+      <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+      <Setter Property="GridLinesVisibility" Value="All" />
+      <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource DividerBrush}" />
+      <Setter Property="VerticalGridLinesBrush" Value="{StaticResource DividerBrush}" />
+      <Setter Property="RowHeight" Value="28" />
+    </Style>
+  </Application.Styles>
+</Application>

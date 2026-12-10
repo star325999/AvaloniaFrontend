@@ -1,0 +1,4131 @@
+{
+  "forms": {
+    "AutoCircleCalibrationForm": {
+      "text": "自动标定",
+      "width": 1138,
+      "height": 656,
+      "controls": [
+        "label11",
+        "label3",
+        "groupBox3",
+        "cbbCalibIndex",
+        "groupBox2",
+        "hObjectViewer1",
+        "toolStrip1"
+      ],
+      "parts": {
+        "toolStripMenuItem2": {
+          "kind": "ToolStripMenuItem",
+          "text": "加载标定信息",
+          "width": 174,
+          "height": 26
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开图像",
+          "width": 174,
+          "height": 26
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 53,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1",
+            "toolStripMenuItem2"
+          ]
+        },
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1138,
+          "height": 27,
+          "tabIndex": 29,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "cbTest": {
+          "kind": "CheckBox",
+          "text": "测试标定",
+          "x": 319,
+          "y": 215,
+          "width": 89,
+          "height": 19,
+          "tabIndex": 36,
+          "autoSize": true
+        },
+        "label11": {
+          "kind": "Label",
+          "x": 708,
+          "y": 432,
+          "width": 0,
+          "height": 24,
+          "tabIndex": 35,
+          "autoSize": true
+        },
+        "label3": {
+          "kind": "Label",
+          "text": "索引号：",
+          "x": 714,
+          "y": 44,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 34,
+          "autoSize": true
+        },
+        "groupBox3": {
+          "kind": "GroupBox",
+          "text": "数据处理",
+          "x": 713,
+          "y": 403,
+          "width": 415,
+          "height": 242,
+          "tabIndex": 32,
+          "controls": [
+            "label16",
+            "numericUpDownLeftY",
+            "label7",
+            "label14",
+            "numericUpDownLeftX",
+            "labelY",
+            "labelAutoCircle",
+            "label10",
+            "numericUpDownCol",
+            "labelX",
+            "cbTest",
+            "label4",
+            "label6",
+            "label12",
+            "label13",
+            "numericUpDownRow",
+            "numericUpDownDisY",
+            "label1",
+            "label2",
+            "numericUpDownDisX",
+            "button3",
+            "button4",
+            "button1"
+          ]
+        },
+        "label16": {
+          "kind": "Label",
+          "text": "点阵行必须为奇数。",
+          "x": 8,
+          "y": 210,
+          "width": 172,
+          "height": 24,
+          "tabIndex": 45,
+          "autoSize": true
+        },
+        "numericUpDownLeftY": {
+          "kind": "NumericUpDown",
+          "x": 306,
+          "y": 137,
+          "width": 89,
+          "height": 25,
+          "value": 5.0,
+          "minimum": -100.0,
+          "decimalPlaces": 4,
+          "tabIndex": 44
+        },
+        "label7": {
+          "kind": "Label",
+          "text": "左上点X：",
+          "x": 19,
+          "y": 140,
+          "width": 75,
+          "height": 15,
+          "tabIndex": 41,
+          "autoSize": true
+        },
+        "label14": {
+          "kind": "Label",
+          "text": "左上点Y：",
+          "x": 211,
+          "y": 140,
+          "width": 75,
+          "height": 15,
+          "tabIndex": 43,
+          "autoSize": true
+        },
+        "numericUpDownLeftX": {
+          "kind": "NumericUpDown",
+          "x": 114,
+          "y": 137,
+          "width": 89,
+          "height": 25,
+          "value": 5.0,
+          "minimum": -100.0,
+          "decimalPlaces": 4,
+          "tabIndex": 42
+        },
+        "labelY": {
+          "kind": "Label",
+          "x": 283,
+          "y": 24,
+          "width": 0,
+          "height": 15,
+          "tabIndex": 40,
+          "autoSize": true
+        },
+        "labelAutoCircle": {
+          "kind": "Label",
+          "text": "0",
+          "x": 118,
+          "y": 46,
+          "width": 15,
+          "height": 15,
+          "tabIndex": 26,
+          "autoSize": true
+        },
+        "label10": {
+          "kind": "Label",
+          "text": "查找圆数量：",
+          "x": 7,
+          "y": 46,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 25,
+          "autoSize": true
+        },
+        "numericUpDownCol": {
+          "kind": "NumericUpDown",
+          "x": 306,
+          "y": 104,
+          "width": 89,
+          "height": 25,
+          "value": 3.0,
+          "minimum": 2.0,
+          "tabIndex": 20
+        },
+        "labelX": {
+          "kind": "Label",
+          "x": 104,
+          "y": 24,
+          "width": 0,
+          "height": 15,
+          "tabIndex": 39,
+          "autoSize": true
+        },
+        "label4": {
+          "kind": "Label",
+          "text": "点阵行：",
+          "x": 27,
+          "y": 106,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 17,
+          "autoSize": true
+        },
+        "label6": {
+          "kind": "Label",
+          "text": "点阵列：",
+          "x": 219,
+          "y": 106,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 19,
+          "autoSize": true
+        },
+        "label12": {
+          "kind": "Label",
+          "text": "X世界坐标：",
+          "x": 7,
+          "y": 24,
+          "width": 90,
+          "height": 15,
+          "tabIndex": 37,
+          "autoSize": true
+        },
+        "label13": {
+          "kind": "Label",
+          "text": "Y世界坐标：",
+          "x": 186,
+          "y": 24,
+          "width": 90,
+          "height": 15,
+          "tabIndex": 38,
+          "autoSize": true
+        },
+        "numericUpDownRow": {
+          "kind": "NumericUpDown",
+          "x": 114,
+          "y": 104,
+          "width": 89,
+          "height": 25,
+          "value": 3.0,
+          "minimum": 3.0,
+          "maximum": 99.0,
+          "tabIndex": 18
+        },
+        "numericUpDownDisY": {
+          "kind": "NumericUpDown",
+          "x": 306,
+          "y": 70,
+          "width": 89,
+          "height": 25,
+          "value": -5.0,
+          "minimum": -100.0,
+          "decimalPlaces": 4,
+          "tabIndex": 16
+        },
+        "label1": {
+          "kind": "Label",
+          "text": "X轴间距：",
+          "x": 19,
+          "y": 73,
+          "width": 75,
+          "height": 15,
+          "tabIndex": 13,
+          "autoSize": true
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "Y轴间距：",
+          "x": 211,
+          "y": 73,
+          "width": 75,
+          "height": 15,
+          "tabIndex": 15,
+          "autoSize": true
+        },
+        "numericUpDownDisX": {
+          "kind": "NumericUpDown",
+          "x": 114,
+          "y": 70,
+          "width": 89,
+          "height": 25,
+          "value": 5.0,
+          "minimum": -100.0,
+          "decimalPlaces": 4,
+          "tabIndex": 14
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "标定",
+          "x": 162,
+          "y": 173,
+          "width": 91,
+          "height": 35,
+          "tabIndex": 11
+        },
+        "button4": {
+          "kind": "Button",
+          "text": "重新标定",
+          "x": 316,
+          "y": 173,
+          "width": 91,
+          "height": 35,
+          "tabIndex": 12
+        },
+        "button1": {
+          "kind": "Button",
+          "text": "返回原图",
+          "x": 8,
+          "y": 173,
+          "width": 91,
+          "height": 35,
+          "tabIndex": 6
+        },
+        "cbbCalibIndex": {
+          "kind": "ComboBox",
+          "text": "0",
+          "x": 793,
+          "y": 41,
+          "width": 69,
+          "height": 23,
+          "tabIndex": 33
+        },
+        "groupBox2": {
+          "kind": "GroupBox",
+          "text": "图像处理",
+          "x": 713,
+          "y": 72,
+          "width": 415,
+          "height": 325,
+          "tabIndex": 30,
+          "controls": [
+            "lbAreaMax",
+            "trackBarAreaMax",
+            "label9",
+            "lbAreaMin",
+            "trackBarAreaMin",
+            "label15",
+            "lbThresholdMax",
+            "trackBarMax",
+            "label8",
+            "lbThresholdMin",
+            "trackBarMin",
+            "label5"
+          ]
+        },
+        "lbAreaMax": {
+          "kind": "Label",
+          "text": "800",
+          "x": 328,
+          "y": 99,
+          "width": 31,
+          "height": 15,
+          "tabIndex": 11,
+          "autoSize": true
+        },
+        "trackBarAreaMax": {
+          "kind": "TrackBar",
+          "x": 228,
+          "y": 116,
+          "width": 159,
+          "height": 56,
+          "value": 800,
+          "minimum": 1,
+          "maximum": 10000,
+          "tabIndex": 10
+        },
+        "label9": {
+          "kind": "Label",
+          "text": "最大圆面积：",
+          "x": 225,
+          "y": 99,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 9,
+          "autoSize": true
+        },
+        "lbAreaMin": {
+          "kind": "Label",
+          "text": "500",
+          "x": 116,
+          "y": 99,
+          "width": 31,
+          "height": 15,
+          "tabIndex": 8,
+          "autoSize": true
+        },
+        "trackBarAreaMin": {
+          "kind": "TrackBar",
+          "x": 16,
+          "y": 116,
+          "width": 159,
+          "height": 56,
+          "value": 500,
+          "minimum": 1,
+          "maximum": 10000,
+          "tabIndex": 7
+        },
+        "label15": {
+          "kind": "Label",
+          "text": "最小圆面积：",
+          "x": 13,
+          "y": 99,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 6,
+          "autoSize": true
+        },
+        "lbThresholdMax": {
+          "kind": "Label",
+          "text": "125",
+          "x": 313,
+          "y": 24,
+          "width": 31,
+          "height": 15,
+          "tabIndex": 5,
+          "autoSize": true
+        },
+        "trackBarMax": {
+          "kind": "TrackBar",
+          "x": 228,
+          "y": 41,
+          "width": 159,
+          "height": 56,
+          "value": 125,
+          "maximum": 255,
+          "tabIndex": 4
+        },
+        "label8": {
+          "kind": "Label",
+          "text": "最大阈值：",
+          "x": 225,
+          "y": 24,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 3,
+          "autoSize": true
+        },
+        "lbThresholdMin": {
+          "kind": "Label",
+          "text": "0",
+          "x": 101,
+          "y": 24,
+          "width": 15,
+          "height": 15,
+          "tabIndex": 2,
+          "autoSize": true
+        },
+        "trackBarMin": {
+          "kind": "TrackBar",
+          "x": 16,
+          "y": 41,
+          "width": 159,
+          "height": 56,
+          "maximum": 255,
+          "tabIndex": 1
+        },
+        "label5": {
+          "kind": "Label",
+          "text": "最小阈值：",
+          "x": 13,
+          "y": 24,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 0,
+          "autoSize": true
+        },
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 12,
+          "y": 44,
+          "width": 695,
+          "height": 601,
+          "tabIndex": 28,
+          "showToolbar": true
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "BinaryThresholdFormNew": {
+      "text": "自适应阈值",
+      "width": 1355,
+      "height": 621,
+      "controls": [
+        "buttonCancel",
+        "buttonOK",
+        "compareViewer1",
+        "propertiesViewer1",
+        "toolStrip1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1355,
+          "height": 27,
+          "tabIndex": 53,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "buttonCancel": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 1224,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 60
+        },
+        "buttonOK": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 1116,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 59
+        },
+        "compareViewer1": {
+          "kind": "CompareViewer",
+          "x": 0,
+          "y": 29,
+          "width": 1071,
+          "height": 584,
+          "tabIndex": 58,
+          "showToolbar": false
+        },
+        "propertiesViewer1": {
+          "kind": "PropertiesViewer",
+          "dock": "Fill",
+          "x": 0,
+          "y": 27,
+          "width": 1355,
+          "height": 594,
+          "tabIndex": 57
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": [
+        {
+          "name": "strMethod",
+          "type": "string",
+          "category": "设置",
+          "description": "提取方法",
+          "readOnly": false
+        },
+        {
+          "name": "strRegion",
+          "type": "string",
+          "category": "设置",
+          "description": "提取区域",
+          "readOnly": false
+        },
+        {
+          "name": "nOKValue",
+          "type": "int",
+          "category": "设置",
+          "description": "有效灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "nNGValue",
+          "type": "int",
+          "category": "设置",
+          "description": "无效灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "ModelImage",
+          "type": "string",
+          "category": "设置",
+          "description": "模板图片",
+          "readOnly": true
+        }
+      ]
+    },
+    "CoordinateConversionForm": {
+      "text": "坐标系转换",
+      "width": 295,
+      "height": 236,
+      "controls": [
+        "button3",
+        "button2",
+        "comboBoxIndex",
+        "label2",
+        "comboBoxType",
+        "label1"
+      ],
+      "parts": {
+        "label1": {
+          "kind": "Label",
+          "text": "标定类型",
+          "x": 50,
+          "y": 62,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 0,
+          "autoSize": true
+        },
+        "comboBoxType": {
+          "kind": "ComboBox",
+          "dropDownStyle": "DropDownList",
+          "x": 123,
+          "y": 59,
+          "width": 121,
+          "height": 23,
+          "tabIndex": 1
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "标定号",
+          "x": 65,
+          "y": 101,
+          "width": 52,
+          "height": 15,
+          "tabIndex": 2,
+          "autoSize": true
+        },
+        "comboBoxIndex": {
+          "kind": "ComboBox",
+          "dropDownStyle": "DropDownList",
+          "x": 123,
+          "y": 98,
+          "width": 121,
+          "height": 23,
+          "tabIndex": 3
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 160,
+          "y": 149,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 27
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 35,
+          "y": 149,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 26
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "DelayForm": {
+      "text": "延时",
+      "width": 295,
+      "height": 236,
+      "controls": [
+        "button3",
+        "button2",
+        "label2",
+        "numericUpDown1",
+        "label1"
+      ],
+      "parts": {
+        "label1": {
+          "kind": "Label",
+          "text": "延迟时间",
+          "x": 44,
+          "y": 79,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 0,
+          "autoSize": true
+        },
+        "numericUpDown1": {
+          "kind": "NumericUpDown",
+          "x": 117,
+          "y": 77,
+          "width": 105,
+          "height": 25,
+          "maximum": 100000.0,
+          "tabIndex": 1
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "ms",
+          "x": 228,
+          "y": 79,
+          "width": 23,
+          "height": 15,
+          "tabIndex": 2,
+          "autoSize": true
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 158,
+          "y": 130,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 27
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 36,
+          "y": 130,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 26
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "FindCircleFormNew": {
+      "text": "查找圆",
+      "width": 746,
+      "height": 457,
+      "controls": [
+        "buttonCancel",
+        "buttonOK",
+        "hObjectViewer1",
+        "propertiesViewer1",
+        "toolStrip1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 746,
+          "height": 25,
+          "tabIndex": 59,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 36,
+          "height": 22,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 124,
+          "height": 22
+        },
+        "propertiesViewer1": {
+          "kind": "PropertiesViewer",
+          "dock": "Fill",
+          "x": 0,
+          "y": 25,
+          "width": 746,
+          "height": 432,
+          "tabIndex": 60
+        },
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 0,
+          "y": 23,
+          "width": 522,
+          "height": 428,
+          "tabIndex": 61,
+          "showToolbar": true
+        },
+        "buttonCancel": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 652,
+          "y": 427,
+          "width": 75,
+          "height": 23,
+          "tabIndex": 63
+        },
+        "buttonOK": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 550,
+          "y": 427,
+          "width": 75,
+          "height": 23,
+          "tabIndex": 62
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        },
+        "Margin": {
+          "kind": "Padding"
+        }
+      },
+      "fields": [
+        {
+          "name": "ModelImage",
+          "type": "string",
+          "category": "设置",
+          "description": "模板图片",
+          "readOnly": true
+        },
+        {
+          "name": "CaliperCount",
+          "type": "int",
+          "category": "卡尺设置",
+          "description": "卡尺数量",
+          "readOnly": false
+        },
+        {
+          "name": "CaliperWidth",
+          "type": "double",
+          "category": "卡尺设置",
+          "description": "卡尺宽度",
+          "readOnly": false
+        },
+        {
+          "name": "Sigma",
+          "type": "double",
+          "category": "查找参数",
+          "description": "平滑系数",
+          "readOnly": false
+        },
+        {
+          "name": "Threshold",
+          "type": "double",
+          "category": "查找参数",
+          "description": "边缘阈值",
+          "readOnly": false
+        },
+        {
+          "name": "FindEdge",
+          "type": "string",
+          "category": "查找参数",
+          "description": "查找边缘",
+          "readOnly": false
+        },
+        {
+          "name": "FindSelect",
+          "type": "string",
+          "category": "查找参数",
+          "description": "选择条件",
+          "readOnly": false
+        }
+      ]
+    },
+    "FindLineFormNew": {
+      "text": "查找直线",
+      "width": 746,
+      "height": 457,
+      "controls": [
+        "buttonCancel",
+        "buttonOK",
+        "hObjectViewer1",
+        "propertiesViewer1",
+        "toolStrip1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 746,
+          "height": 25,
+          "tabIndex": 43,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 36,
+          "height": 22,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 124,
+          "height": 22
+        },
+        "propertiesViewer1": {
+          "kind": "PropertiesViewer",
+          "dock": "Fill",
+          "x": 0,
+          "y": 25,
+          "width": 746,
+          "height": 432,
+          "tabIndex": 61
+        },
+        "buttonCancel": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 652,
+          "y": 427,
+          "width": 75,
+          "height": 23,
+          "tabIndex": 66
+        },
+        "buttonOK": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 550,
+          "y": 427,
+          "width": 75,
+          "height": 23,
+          "tabIndex": 65
+        },
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 0,
+          "y": 23,
+          "width": 522,
+          "height": 428,
+          "tabIndex": 64,
+          "showToolbar": true
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        },
+        "Margin": {
+          "kind": "Padding"
+        }
+      },
+      "fields": [
+        {
+          "name": "ModelImage",
+          "type": "string",
+          "category": "设置",
+          "description": "模板图片",
+          "readOnly": true
+        },
+        {
+          "name": "CaliperCount",
+          "type": "int",
+          "category": "卡尺设置",
+          "description": "卡尺数量",
+          "readOnly": false
+        },
+        {
+          "name": "CaliperWidth",
+          "type": "double",
+          "category": "卡尺设置",
+          "description": "卡尺宽度",
+          "readOnly": false
+        },
+        {
+          "name": "Sigma",
+          "type": "double",
+          "category": "查找参数",
+          "description": "平滑系数",
+          "readOnly": false
+        },
+        {
+          "name": "Threshold",
+          "type": "double",
+          "category": "查找参数",
+          "description": "边缘阈值",
+          "readOnly": false
+        },
+        {
+          "name": "FindEdge",
+          "type": "string",
+          "category": "查找参数",
+          "description": "查找边缘",
+          "readOnly": false
+        },
+        {
+          "name": "FindSelect",
+          "type": "string",
+          "category": "查找参数",
+          "description": "选择条件",
+          "readOnly": false
+        }
+      ]
+    },
+    "GetImageForm": {
+      "text": "从相机获取图像",
+      "width": 348,
+      "height": 209,
+      "controls": [
+        "checkBox1",
+        "numericUpDown1",
+        "label2",
+        "comboBox1",
+        "label1",
+        "button3",
+        "button2"
+      ],
+      "parts": {
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 178,
+          "y": 142,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 9
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 70,
+          "y": 142,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 8
+        },
+        "label1": {
+          "kind": "Label",
+          "text": "选择相机：",
+          "x": 70,
+          "y": 40,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 10,
+          "autoSize": true
+        },
+        "comboBox1": {
+          "kind": "ComboBox",
+          "x": 158,
+          "y": 37,
+          "width": 120,
+          "height": 23,
+          "tabIndex": 11
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "曝光值：",
+          "x": 85,
+          "y": 75,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 12,
+          "autoSize": true
+        },
+        "numericUpDown1": {
+          "kind": "NumericUpDown",
+          "x": 158,
+          "y": 73,
+          "width": 120,
+          "height": 25,
+          "value": 10000.0,
+          "maximum": 1000000.0,
+          "tabIndex": 13
+        },
+        "checkBox1": {
+          "kind": "CheckBox",
+          "text": "是否设置曝光",
+          "x": 158,
+          "y": 104,
+          "width": 119,
+          "height": 19,
+          "tabIndex": 14,
+          "autoSize": true
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "GrayMatchForm": {
+      "text": "灰度匹配",
+      "width": 1073,
+      "height": 601,
+      "controls": [
+        "hObjectViewer1",
+        "statusStrip1",
+        "tabControl1",
+        "button3",
+        "button2",
+        "toolStrip1"
+      ],
+      "parts": {
+        "numericUpDownContrastMin": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 235,
+          "width": 140,
+          "height": 25,
+          "value": 5.0,
+          "maximum": 255.0,
+          "tabIndex": 69,
+          "enabled": false
+        },
+        "label11": {
+          "kind": "Label",
+          "text": "最小对比度：",
+          "x": 68,
+          "y": 237,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 68,
+          "autoSize": true
+        },
+        "numericUpDownMinSize": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 266,
+          "width": 140,
+          "height": 25,
+          "value": 0.9,
+          "tabIndex": 67,
+          "enabled": false
+        },
+        "label10": {
+          "kind": "Label",
+          "text": "最小组件尺寸：",
+          "x": 53,
+          "y": 268,
+          "width": 112,
+          "height": 15,
+          "tabIndex": 66,
+          "autoSize": true
+        },
+        "numericUpDownScaleStep": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 359,
+          "width": 140,
+          "height": 25,
+          "maximum": 5.0,
+          "decimalPlaces": 4,
+          "tabIndex": 65,
+          "enabled": false
+        },
+        "label9": {
+          "kind": "Label",
+          "text": "缩放步长：",
+          "x": 83,
+          "y": 361,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 64,
+          "autoSize": true
+        },
+        "checkBoxAuto": {
+          "kind": "CheckBox",
+          "text": "自动匹配",
+          "x": 171,
+          "y": 24,
+          "width": 89,
+          "height": 19,
+          "tabIndex": 63,
+          "checked": true,
+          "autoSize": true
+        },
+        "label7": {
+          "kind": "Label",
+          "text": "最大缩放：",
+          "x": 83,
+          "y": 330,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 61,
+          "autoSize": true
+        },
+        "numericUpDownScaleMin": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 297,
+          "width": 140,
+          "height": 25,
+          "value": 0.9,
+          "maximum": 3.0,
+          "decimalPlaces": 2,
+          "tabIndex": 60
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 0,
+          "y": 29,
+          "width": 695,
+          "height": 534,
+          "tabIndex": 54,
+          "showToolbar": true
+        },
+        "toolStripStatusLabel1": {
+          "kind": "ToolStripStatusLabel",
+          "width": 0,
+          "height": 17
+        },
+        "statusStrip1": {
+          "kind": "StatusStrip",
+          "text": "statusStrip1",
+          "x": 0,
+          "y": 579,
+          "width": 1073,
+          "height": 22,
+          "tabIndex": 58,
+          "items": [
+            "toolStripStatusLabel1"
+          ]
+        },
+        "tabPage1": {
+          "kind": "TabPage",
+          "text": "创建模板",
+          "x": 4,
+          "y": 25,
+          "width": 364,
+          "height": 468,
+          "tabIndex": 0,
+          "controls": [
+            "numericUpDownContrastMin",
+            "label11",
+            "numericUpDownMinSize",
+            "label10",
+            "numericUpDownScaleStep",
+            "label9",
+            "checkBoxAuto",
+            "numericUpDownScaleMax",
+            "label7",
+            "numericUpDownScaleMin",
+            "label8",
+            "numericUpDownContrastHigh",
+            "label6",
+            "numericUpDownContrastLow",
+            "label5",
+            "numericUpDownAngleStep",
+            "label3",
+            "numericUpDownEndAngle",
+            "label2",
+            "numericUpDownStartAngle",
+            "label1",
+            "numericUpDownPyramid",
+            "label4"
+          ]
+        },
+        "numericUpDownScaleMax": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 328,
+          "width": 140,
+          "height": 25,
+          "value": 1.1,
+          "maximum": 3.0,
+          "decimalPlaces": 2,
+          "tabIndex": 62
+        },
+        "label8": {
+          "kind": "Label",
+          "text": "最小缩放：",
+          "x": 83,
+          "y": 299,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 59,
+          "autoSize": true
+        },
+        "numericUpDownContrastHigh": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 204,
+          "width": 140,
+          "height": 25,
+          "value": 40.0,
+          "maximum": 255.0,
+          "tabIndex": 58,
+          "enabled": false
+        },
+        "label6": {
+          "kind": "Label",
+          "text": "对比度高：",
+          "x": 83,
+          "y": 206,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 57,
+          "autoSize": true
+        },
+        "numericUpDownContrastLow": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 173,
+          "width": 140,
+          "height": 25,
+          "value": 20.0,
+          "maximum": 255.0,
+          "tabIndex": 56,
+          "enabled": false
+        },
+        "label5": {
+          "kind": "Label",
+          "text": "对比度低：",
+          "x": 83,
+          "y": 175,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 55,
+          "autoSize": true
+        },
+        "numericUpDownAngleStep": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 142,
+          "width": 140,
+          "height": 25,
+          "maximum": 0.1962,
+          "decimalPlaces": 4,
+          "tabIndex": 54,
+          "enabled": false
+        },
+        "label3": {
+          "kind": "Label",
+          "text": "角度步长：",
+          "x": 83,
+          "y": 144,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 53,
+          "autoSize": true
+        },
+        "numericUpDownEndAngle": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 111,
+          "width": 140,
+          "height": 25,
+          "value": 5.0,
+          "minimum": -180.0,
+          "maximum": 180.0,
+          "decimalPlaces": 2,
+          "tabIndex": 52
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "终止角度：",
+          "x": 83,
+          "y": 113,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 51,
+          "autoSize": true
+        },
+        "numericUpDownStartAngle": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 80,
+          "width": 140,
+          "height": 25,
+          "value": -5.0,
+          "minimum": -180.0,
+          "maximum": 180.0,
+          "decimalPlaces": 2,
+          "tabIndex": 50
+        },
+        "label1": {
+          "kind": "Label",
+          "text": "起始角度：",
+          "x": 83,
+          "y": 82,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 49,
+          "autoSize": true
+        },
+        "numericUpDownPyramid": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 49,
+          "width": 140,
+          "height": 25,
+          "maximum": 10.0,
+          "tabIndex": 48,
+          "enabled": false
+        },
+        "label4": {
+          "kind": "Label",
+          "text": "金字塔等级：",
+          "x": 68,
+          "y": 51,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 47,
+          "autoSize": true
+        },
+        "tabControl1": {
+          "kind": "TabControl",
+          "x": 701,
+          "y": 30,
+          "width": 372,
+          "height": 497,
+          "tabIndex": 57,
+          "controls": [
+            "tabPage1",
+            "tabPage2"
+          ]
+        },
+        "tabPage2": {
+          "kind": "TabPage",
+          "text": "查找模板",
+          "x": 4,
+          "y": 25,
+          "width": 364,
+          "height": 468,
+          "tabIndex": 1,
+          "controls": [
+            "textBox1",
+            "numericUpDownGreediness",
+            "label15",
+            "numericUpDownOverlap",
+            "label14",
+            "numericUpDownMatchCount",
+            "label13",
+            "numericUpDownMinScore",
+            "label12",
+            "button1"
+          ]
+        },
+        "textBox1": {
+          "kind": "TextBox",
+          "x": 6,
+          "y": 218,
+          "width": 350,
+          "height": 244,
+          "tabIndex": 57,
+          "readOnly": true,
+          "multiline": true
+        },
+        "numericUpDownGreediness": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 123,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 56
+        },
+        "label15": {
+          "kind": "Label",
+          "text": "贪婪度：",
+          "x": 91,
+          "y": 125,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 55,
+          "autoSize": true
+        },
+        "numericUpDownOverlap": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 92,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 54
+        },
+        "label14": {
+          "kind": "Label",
+          "text": "最大重叠量：",
+          "x": 61,
+          "y": 94,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 53,
+          "autoSize": true
+        },
+        "numericUpDownMatchCount": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 61,
+          "width": 140,
+          "height": 25,
+          "value": 1.0,
+          "tabIndex": 52
+        },
+        "label13": {
+          "kind": "Label",
+          "text": "查找个数：",
+          "x": 76,
+          "y": 63,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 51,
+          "autoSize": true
+        },
+        "numericUpDownMinScore": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 30,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 50
+        },
+        "label12": {
+          "kind": "Label",
+          "text": "最小匹配度：",
+          "x": 61,
+          "y": 32,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 49,
+          "autoSize": true
+        },
+        "button1": {
+          "kind": "Button",
+          "text": "查找",
+          "x": 164,
+          "y": 164,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 44
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 969,
+          "y": 534,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 56
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 833,
+          "y": 534,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 55
+        },
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1073,
+          "height": 27,
+          "tabIndex": 53,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "HysteresisThresholdFormNew": {
+      "text": "滞后性阈值",
+      "width": 1355,
+      "height": 621,
+      "controls": [
+        "buttonCancel",
+        "buttonOK",
+        "compareViewer1",
+        "propertiesViewer1",
+        "toolStrip1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1355,
+          "height": 27,
+          "tabIndex": 52,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "propertiesViewer1": {
+          "kind": "PropertiesViewer",
+          "dock": "Fill",
+          "x": 0,
+          "y": 27,
+          "width": 1355,
+          "height": 594,
+          "tabIndex": 53
+        },
+        "compareViewer1": {
+          "kind": "CompareViewer",
+          "x": 0,
+          "y": 29,
+          "width": 1071,
+          "height": 584,
+          "tabIndex": 54,
+          "showToolbar": false
+        },
+        "buttonCancel": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 1224,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 56
+        },
+        "buttonOK": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 1116,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 55
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": [
+        {
+          "name": "nThresholdMin",
+          "type": "int",
+          "category": "设置",
+          "description": "最小灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "nThresholdMax",
+          "type": "int",
+          "category": "设置",
+          "description": "最大灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "nLength",
+          "type": "int",
+          "category": "设置",
+          "description": "最大长度",
+          "readOnly": false
+        },
+        {
+          "name": "nOKValue",
+          "type": "int",
+          "category": "设置",
+          "description": "有效灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "nNGValue",
+          "type": "int",
+          "category": "设置",
+          "description": "无效灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "ModelImage",
+          "type": "string",
+          "category": "设置",
+          "description": "模板图片",
+          "readOnly": true
+        }
+      ]
+    },
+    "LinesIntersectionForm": {
+      "text": "两直线交点",
+      "width": 800,
+      "height": 450,
+      "parts": {
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "LocalThresholdFormNew": {
+      "text": "局部阈值",
+      "width": 1355,
+      "height": 621,
+      "controls": [
+        "buttonCancel",
+        "buttonOK",
+        "compareViewer1",
+        "propertiesViewer1",
+        "toolStrip1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1355,
+          "height": 27,
+          "tabIndex": 53,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "propertiesViewer1": {
+          "kind": "PropertiesViewer",
+          "dock": "Fill",
+          "x": 0,
+          "y": 27,
+          "width": 1355,
+          "height": 594,
+          "tabIndex": 54
+        },
+        "buttonCancel": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 1224,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 59
+        },
+        "buttonOK": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 1116,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 58
+        },
+        "compareViewer1": {
+          "kind": "CompareViewer",
+          "x": 0,
+          "y": 29,
+          "width": 1071,
+          "height": 584,
+          "tabIndex": 57,
+          "showToolbar": false
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": [
+        {
+          "name": "strRegion",
+          "type": "string",
+          "category": "设置",
+          "description": "提取区域",
+          "readOnly": false
+        },
+        {
+          "name": "nOKValue",
+          "type": "int",
+          "category": "设置",
+          "description": "有效灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "nNGValue",
+          "type": "int",
+          "category": "设置",
+          "description": "无效灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "ModelImage",
+          "type": "string",
+          "category": "设置",
+          "description": "模板图片",
+          "readOnly": true
+        }
+      ]
+    },
+    "ManualCalibrationForm": {
+      "text": "手动标定",
+      "width": 1138,
+      "height": 656,
+      "controls": [
+        "cbTest",
+        "label4",
+        "label3",
+        "cbbCalibIndex",
+        "groupBox3",
+        "dataGridView1",
+        "groupBox2",
+        "toolStrip1",
+        "hObjectViewer1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1138,
+          "height": 27,
+          "tabIndex": 14,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 53,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1",
+            "toolStripMenuItem2"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开图像",
+          "width": 174,
+          "height": 26
+        },
+        "toolStripMenuItem2": {
+          "kind": "ToolStripMenuItem",
+          "text": "加载标定信息",
+          "width": 174,
+          "height": 26
+        },
+        "cbTest": {
+          "kind": "CheckBox",
+          "text": "测试标定",
+          "x": 1032,
+          "y": 378,
+          "width": 89,
+          "height": 19,
+          "tabIndex": 27,
+          "autoSize": true
+        },
+        "label4": {
+          "kind": "Label",
+          "text": "记录圆点：标定点数至少为不在同一直线上的3点。",
+          "x": 716,
+          "y": 348,
+          "width": 417,
+          "height": 24,
+          "tabIndex": 26,
+          "autoSize": true
+        },
+        "label3": {
+          "kind": "Label",
+          "text": "索引号：",
+          "x": 714,
+          "y": 39,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 25,
+          "autoSize": true
+        },
+        "cbbCalibIndex": {
+          "kind": "ComboBox",
+          "text": "0",
+          "x": 793,
+          "y": 35,
+          "width": 69,
+          "height": 23,
+          "tabIndex": 24
+        },
+        "groupBox3": {
+          "kind": "GroupBox",
+          "text": "数据处理",
+          "x": 713,
+          "y": 236,
+          "width": 415,
+          "height": 108,
+          "tabIndex": 23,
+          "controls": [
+            "labelY",
+            "labelX",
+            "label1",
+            "label2",
+            "button2",
+            "button3",
+            "button4",
+            "button1"
+          ]
+        },
+        "labelY": {
+          "kind": "Label",
+          "x": 284,
+          "y": 28,
+          "width": 0,
+          "height": 15,
+          "tabIndex": 17,
+          "autoSize": true
+        },
+        "labelX": {
+          "kind": "Label",
+          "x": 105,
+          "y": 28,
+          "width": 0,
+          "height": 15,
+          "tabIndex": 16,
+          "autoSize": true
+        },
+        "label1": {
+          "kind": "Label",
+          "text": "X世界坐标：",
+          "x": 8,
+          "y": 28,
+          "width": 90,
+          "height": 15,
+          "tabIndex": 13,
+          "autoSize": true
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "Y世界坐标：",
+          "x": 187,
+          "y": 28,
+          "width": 90,
+          "height": 15,
+          "tabIndex": 15,
+          "autoSize": true
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "记录圆点",
+          "x": 109,
+          "y": 58,
+          "width": 91,
+          "height": 35,
+          "tabIndex": 8
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "标定",
+          "x": 213,
+          "y": 58,
+          "width": 91,
+          "height": 35,
+          "tabIndex": 11
+        },
+        "button4": {
+          "kind": "Button",
+          "text": "重新标定",
+          "x": 316,
+          "y": 58,
+          "width": 91,
+          "height": 35,
+          "tabIndex": 12
+        },
+        "button1": {
+          "kind": "Button",
+          "text": "返回原图",
+          "x": 7,
+          "y": 58,
+          "width": 91,
+          "height": 35,
+          "tabIndex": 6
+        },
+        "dataGridView1": {
+          "kind": "DataGridView",
+          "x": 713,
+          "y": 402,
+          "width": 416,
+          "height": 245,
+          "tabIndex": 22,
+          "columns": [
+            "Column1",
+            "Column2",
+            "Column3",
+            "Column4",
+            "Column5"
+          ]
+        },
+        "Column1": {
+          "kind": "DataGridViewTextBoxColumn",
+          "headerText": "顺序"
+        },
+        "Column2": {
+          "kind": "DataGridViewTextBoxColumn",
+          "headerText": "X像素"
+        },
+        "Column3": {
+          "kind": "DataGridViewTextBoxColumn",
+          "headerText": "Y像素"
+        },
+        "Column4": {
+          "kind": "DataGridViewTextBoxColumn",
+          "headerText": "X坐标"
+        },
+        "Column5": {
+          "kind": "DataGridViewTextBoxColumn",
+          "headerText": "Y坐标"
+        },
+        "groupBox2": {
+          "kind": "GroupBox",
+          "text": "图像处理",
+          "x": 713,
+          "y": 66,
+          "width": 415,
+          "height": 164,
+          "tabIndex": 21,
+          "controls": [
+            "lbThresholdMax",
+            "trackBarMax",
+            "label8",
+            "lbThresholdMin",
+            "trackBarMin",
+            "label5"
+          ]
+        },
+        "lbThresholdMax": {
+          "kind": "Label",
+          "text": "125",
+          "x": 93,
+          "y": 81,
+          "width": 31,
+          "height": 15,
+          "tabIndex": 5,
+          "autoSize": true
+        },
+        "trackBarMax": {
+          "kind": "TrackBar",
+          "x": 9,
+          "y": 99,
+          "width": 400,
+          "height": 56,
+          "value": 125,
+          "maximum": 255,
+          "tabIndex": 4
+        },
+        "label8": {
+          "kind": "Label",
+          "text": "最大阈值：",
+          "x": 5,
+          "y": 81,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 3,
+          "autoSize": true
+        },
+        "lbThresholdMin": {
+          "kind": "Label",
+          "text": "0",
+          "x": 93,
+          "y": 24,
+          "width": 15,
+          "height": 15,
+          "tabIndex": 2,
+          "autoSize": true
+        },
+        "trackBarMin": {
+          "kind": "TrackBar",
+          "x": 9,
+          "y": 40,
+          "width": 400,
+          "height": 56,
+          "maximum": 255,
+          "tabIndex": 1
+        },
+        "label5": {
+          "kind": "Label",
+          "text": "最小阈值：",
+          "x": 5,
+          "y": 24,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 0,
+          "autoSize": true
+        },
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 12,
+          "y": 39,
+          "width": 695,
+          "height": 608,
+          "tabIndex": 0,
+          "showToolbar": true
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "SetCoordinate": {
+      "text": "设置坐标",
+      "width": 279,
+      "height": 249,
+      "controls": [
+        "button2",
+        "button1",
+        "numericUpDown2",
+        "numericUpDown1",
+        "label2",
+        "label1"
+      ],
+      "parts": {
+        "button1": {
+          "kind": "Button",
+          "text": "确认",
+          "x": 46,
+          "y": 152,
+          "width": 84,
+          "height": 34,
+          "tabIndex": 9
+        },
+        "numericUpDown2": {
+          "kind": "NumericUpDown",
+          "x": 112,
+          "y": 93,
+          "width": 120,
+          "height": 25,
+          "minimum": -300.0,
+          "maximum": 300.0,
+          "decimalPlaces": 3,
+          "tabIndex": 8
+        },
+        "numericUpDown1": {
+          "kind": "NumericUpDown",
+          "x": 112,
+          "y": 62,
+          "width": 120,
+          "height": 25,
+          "minimum": -300.0,
+          "maximum": 300.0,
+          "decimalPlaces": 3,
+          "tabIndex": 7
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "Y坐标：",
+          "x": 48,
+          "y": 95,
+          "width": 60,
+          "height": 15,
+          "tabIndex": 6,
+          "autoSize": true
+        },
+        "label1": {
+          "kind": "Label",
+          "text": "X坐标：",
+          "x": 46,
+          "y": 64,
+          "width": 60,
+          "height": 15,
+          "tabIndex": 5,
+          "autoSize": true
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 149,
+          "y": 152,
+          "width": 84,
+          "height": 34,
+          "tabIndex": 10
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "NoROIForm": {
+      "text": "非ROI设置",
+      "width": 1341,
+      "height": 614,
+      "controls": [
+        "toolStrip1",
+        "button3",
+        "button2",
+        "compareViewer1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1341,
+          "height": 27,
+          "tabIndex": 44,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 1228,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 43
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 1228,
+          "y": 541,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 42
+        },
+        "compareViewer1": {
+          "kind": "CompareViewer",
+          "x": 11,
+          "y": 38,
+          "width": 1087,
+          "height": 576,
+          "tabIndex": 41,
+          "showToolbar": true
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "ReadImageForm": {
+      "text": "从文件读取图像",
+      "width": 1039,
+      "height": 558,
+      "controls": [
+        "listView1",
+        "button3",
+        "button2",
+        "button1",
+        "hObjectViewer1"
+      ],
+      "parts": {
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 11,
+          "y": 12,
+          "width": 695,
+          "height": 534,
+          "tabIndex": 0,
+          "showToolbar": false
+        },
+        "listView1": {
+          "kind": "ListView",
+          "x": 713,
+          "y": 48,
+          "width": 315,
+          "height": 498,
+          "tabIndex": 8,
+          "columns": [
+            "columnHeader1"
+          ]
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 930,
+          "y": 11,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 7
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 822,
+          "y": 11,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 6
+        },
+        "button1": {
+          "kind": "Button",
+          "text": "选择图片",
+          "x": 713,
+          "y": 12,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 5
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "RgbToGrayForm": {
+      "text": "RGB转灰度图",
+      "width": 1287,
+      "height": 614,
+      "controls": [
+        "toolStrip1",
+        "button3",
+        "button2",
+        "compareViewer1"
+      ],
+      "parts": {
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 1175,
+          "y": 570,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 9
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 1175,
+          "y": 532,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 8
+        },
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1287,
+          "height": 27,
+          "tabIndex": 10,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "compareViewer1": {
+          "kind": "CompareViewer",
+          "x": 11,
+          "y": 31,
+          "width": 1157,
+          "height": 576,
+          "tabIndex": 0,
+          "showToolbar": false
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        },
+        "Margin": {
+          "kind": "Padding"
+        }
+      },
+      "fields": []
+    },
+    "ROIForm": {
+      "text": "ROI设置",
+      "width": 1341,
+      "height": 614,
+      "controls": [
+        "toolStrip1",
+        "button3",
+        "button2",
+        "compareViewer1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1341,
+          "height": 27,
+          "tabIndex": 40,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 1228,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 39
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 1228,
+          "y": 541,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 38
+        },
+        "compareViewer1": {
+          "kind": "CompareViewer",
+          "x": 11,
+          "y": 38,
+          "width": 1087,
+          "height": 576,
+          "tabIndex": 37,
+          "showToolbar": true
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "ShapeMatchForm": {
+      "text": "形状匹配",
+      "width": 1073,
+      "height": 601,
+      "controls": [
+        "statusStrip1",
+        "tabControl1",
+        "button3",
+        "button2",
+        "hObjectViewer1",
+        "toolStrip1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1073,
+          "height": 27,
+          "tabIndex": 41,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 969,
+          "y": 534,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 44
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 833,
+          "y": 534,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 43
+        },
+        "tabControl1": {
+          "kind": "TabControl",
+          "x": 701,
+          "y": 30,
+          "width": 372,
+          "height": 497,
+          "tabIndex": 45,
+          "controls": [
+            "tabPage1",
+            "tabPage2"
+          ]
+        },
+        "tabPage1": {
+          "kind": "TabPage",
+          "text": "创建模板",
+          "x": 4,
+          "y": 25,
+          "width": 364,
+          "height": 468,
+          "tabIndex": 0,
+          "controls": [
+            "numericUpDownContrastMin",
+            "label11",
+            "numericUpDownMinSize",
+            "label10",
+            "numericUpDownScaleStep",
+            "label9",
+            "checkBoxAuto",
+            "numericUpDownScaleMax",
+            "label7",
+            "numericUpDownScaleMin",
+            "label8",
+            "numericUpDownContrastHigh",
+            "label6",
+            "numericUpDownContrastLow",
+            "label5",
+            "numericUpDownAngleStep",
+            "label3",
+            "numericUpDownEndAngle",
+            "label2",
+            "numericUpDownStartAngle",
+            "label1",
+            "numericUpDownPyramid",
+            "label4"
+          ]
+        },
+        "numericUpDownContrastMin": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 235,
+          "width": 140,
+          "height": 25,
+          "value": 5.0,
+          "maximum": 255.0,
+          "tabIndex": 69,
+          "enabled": false
+        },
+        "label11": {
+          "kind": "Label",
+          "text": "最小对比度：",
+          "x": 68,
+          "y": 237,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 68,
+          "autoSize": true
+        },
+        "numericUpDownMinSize": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 266,
+          "width": 140,
+          "height": 25,
+          "value": 0.9,
+          "tabIndex": 67,
+          "enabled": false
+        },
+        "label10": {
+          "kind": "Label",
+          "text": "最小组件尺寸：",
+          "x": 53,
+          "y": 268,
+          "width": 112,
+          "height": 15,
+          "tabIndex": 66,
+          "autoSize": true
+        },
+        "numericUpDownScaleStep": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 359,
+          "width": 140,
+          "height": 25,
+          "maximum": 5.0,
+          "decimalPlaces": 4,
+          "tabIndex": 65,
+          "enabled": false
+        },
+        "label9": {
+          "kind": "Label",
+          "text": "缩放步长：",
+          "x": 83,
+          "y": 361,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 64,
+          "autoSize": true
+        },
+        "checkBoxAuto": {
+          "kind": "CheckBox",
+          "text": "自动匹配",
+          "x": 171,
+          "y": 24,
+          "width": 89,
+          "height": 19,
+          "tabIndex": 63,
+          "checked": true,
+          "autoSize": true
+        },
+        "numericUpDownScaleMax": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 328,
+          "width": 140,
+          "height": 25,
+          "value": 1.1,
+          "maximum": 3.0,
+          "decimalPlaces": 2,
+          "tabIndex": 62
+        },
+        "label7": {
+          "kind": "Label",
+          "text": "最大缩放：",
+          "x": 83,
+          "y": 330,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 61,
+          "autoSize": true
+        },
+        "numericUpDownScaleMin": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 297,
+          "width": 140,
+          "height": 25,
+          "value": 0.9,
+          "maximum": 3.0,
+          "decimalPlaces": 2,
+          "tabIndex": 60
+        },
+        "label8": {
+          "kind": "Label",
+          "text": "最小缩放：",
+          "x": 83,
+          "y": 299,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 59,
+          "autoSize": true
+        },
+        "numericUpDownContrastHigh": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 204,
+          "width": 140,
+          "height": 25,
+          "value": 40.0,
+          "maximum": 255.0,
+          "tabIndex": 58,
+          "enabled": false
+        },
+        "label6": {
+          "kind": "Label",
+          "text": "对比度高：",
+          "x": 83,
+          "y": 206,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 57,
+          "autoSize": true
+        },
+        "numericUpDownContrastLow": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 173,
+          "width": 140,
+          "height": 25,
+          "value": 20.0,
+          "maximum": 255.0,
+          "tabIndex": 56,
+          "enabled": false
+        },
+        "label5": {
+          "kind": "Label",
+          "text": "对比度低：",
+          "x": 83,
+          "y": 175,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 55,
+          "autoSize": true
+        },
+        "numericUpDownAngleStep": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 142,
+          "width": 140,
+          "height": 25,
+          "maximum": 0.1962,
+          "decimalPlaces": 4,
+          "tabIndex": 54,
+          "enabled": false
+        },
+        "label3": {
+          "kind": "Label",
+          "text": "角度步长：",
+          "x": 83,
+          "y": 144,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 53,
+          "autoSize": true
+        },
+        "numericUpDownEndAngle": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 111,
+          "width": 140,
+          "height": 25,
+          "value": 5.0,
+          "minimum": -180.0,
+          "maximum": 180.0,
+          "decimalPlaces": 2,
+          "tabIndex": 52
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "终止角度：",
+          "x": 83,
+          "y": 113,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 51,
+          "autoSize": true
+        },
+        "numericUpDownStartAngle": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 80,
+          "width": 140,
+          "height": 25,
+          "value": -5.0,
+          "minimum": -180.0,
+          "maximum": 180.0,
+          "decimalPlaces": 2,
+          "tabIndex": 50
+        },
+        "label1": {
+          "kind": "Label",
+          "text": "起始角度：",
+          "x": 83,
+          "y": 82,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 49,
+          "autoSize": true
+        },
+        "numericUpDownPyramid": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 49,
+          "width": 140,
+          "height": 25,
+          "maximum": 10.0,
+          "tabIndex": 48,
+          "enabled": false
+        },
+        "label4": {
+          "kind": "Label",
+          "text": "金字塔等级：",
+          "x": 68,
+          "y": 51,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 47,
+          "autoSize": true
+        },
+        "tabPage2": {
+          "kind": "TabPage",
+          "text": "查找模板",
+          "x": 4,
+          "y": 25,
+          "width": 364,
+          "height": 468,
+          "tabIndex": 1,
+          "controls": [
+            "textBox1",
+            "numericUpDownGreediness",
+            "label15",
+            "numericUpDownOverlap",
+            "label14",
+            "numericUpDownMatchCount",
+            "label13",
+            "numericUpDownMinScore",
+            "label12",
+            "button1"
+          ]
+        },
+        "textBox1": {
+          "kind": "TextBox",
+          "x": 6,
+          "y": 218,
+          "width": 350,
+          "height": 244,
+          "tabIndex": 57,
+          "readOnly": true,
+          "multiline": true
+        },
+        "numericUpDownGreediness": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 123,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 56
+        },
+        "label15": {
+          "kind": "Label",
+          "text": "贪婪度：",
+          "x": 91,
+          "y": 125,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 55,
+          "autoSize": true
+        },
+        "numericUpDownOverlap": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 92,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 54
+        },
+        "label14": {
+          "kind": "Label",
+          "text": "最大重叠量：",
+          "x": 61,
+          "y": 94,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 53,
+          "autoSize": true
+        },
+        "numericUpDownMatchCount": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 61,
+          "width": 140,
+          "height": 25,
+          "value": 1.0,
+          "tabIndex": 52
+        },
+        "label13": {
+          "kind": "Label",
+          "text": "查找个数：",
+          "x": 76,
+          "y": 63,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 51,
+          "autoSize": true
+        },
+        "numericUpDownMinScore": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 30,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 50
+        },
+        "label12": {
+          "kind": "Label",
+          "text": "最小匹配度：",
+          "x": 61,
+          "y": 32,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 49,
+          "autoSize": true
+        },
+        "button1": {
+          "kind": "Button",
+          "text": "查找",
+          "x": 164,
+          "y": 164,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 44
+        },
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 0,
+          "y": 29,
+          "width": 695,
+          "height": 534,
+          "tabIndex": 42,
+          "showToolbar": true
+        },
+        "statusStrip1": {
+          "kind": "StatusStrip",
+          "text": "statusStrip1",
+          "x": 0,
+          "y": 579,
+          "width": 1073,
+          "height": 22,
+          "tabIndex": 46,
+          "items": [
+            "toolStripStatusLabel1"
+          ]
+        },
+        "toolStripStatusLabel1": {
+          "kind": "ToolStripStatusLabel",
+          "width": 0,
+          "height": 17
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "TextShowFormNew": {
+      "text": "文字显示",
+      "width": 958,
+      "height": 556,
+      "controls": [
+        "buttonCancel",
+        "buttonOK",
+        "hObjectViewer1",
+        "propertiesViewer1"
+      ],
+      "parts": {
+        "propertiesViewer1": {
+          "kind": "PropertiesViewer",
+          "dock": "Fill",
+          "x": 0,
+          "y": 0,
+          "width": 958,
+          "height": 556,
+          "tabIndex": 0
+        },
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 0,
+          "y": 0,
+          "width": 678,
+          "height": 543,
+          "tabIndex": 43,
+          "showToolbar": false
+        },
+        "buttonCancel": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 835,
+          "y": 514,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 68
+        },
+        "buttonOK": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 699,
+          "y": 514,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 67
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": [
+        {
+          "name": "dbX",
+          "type": "double",
+          "category": "设置",
+          "description": "显示位置X",
+          "readOnly": false
+        },
+        {
+          "name": "dbY",
+          "type": "double",
+          "category": "设置",
+          "description": "显示位置Y",
+          "readOnly": false
+        },
+        {
+          "name": "strHead",
+          "type": "string",
+          "category": "设置",
+          "description": "显示数据头",
+          "readOnly": false
+        },
+        {
+          "name": "strEnd",
+          "type": "string",
+          "category": "设置",
+          "description": "显示数据尾",
+          "readOnly": false
+        },
+        {
+          "name": "nSize",
+          "type": "int",
+          "category": "设置",
+          "description": "文字尺寸",
+          "readOnly": false
+        },
+        {
+          "name": "strColor",
+          "type": "string",
+          "category": "设置",
+          "description": "文字颜色",
+          "readOnly": false
+        }
+      ]
+    },
+    "ThresholdFormNew": {
+      "text": "普通阈值分割",
+      "width": 1355,
+      "height": 621,
+      "controls": [
+        "buttonCancel",
+        "buttonOK",
+        "compareViewer1",
+        "propertiesViewer1",
+        "toolStrip1"
+      ],
+      "parts": {
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1355,
+          "height": 27,
+          "tabIndex": 15,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "propertiesViewer1": {
+          "kind": "PropertiesViewer",
+          "dock": "Fill",
+          "x": 0,
+          "y": 27,
+          "width": 1355,
+          "height": 594,
+          "tabIndex": 16
+        },
+        "compareViewer1": {
+          "kind": "CompareViewer",
+          "x": 0,
+          "y": 29,
+          "width": 1071,
+          "height": 584,
+          "tabIndex": 17,
+          "showToolbar": false
+        },
+        "buttonCancel": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 1225,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 19
+        },
+        "buttonOK": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 1117,
+          "y": 579,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 18
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": [
+        {
+          "name": "dbThresholdMin",
+          "type": "double",
+          "category": "设置",
+          "description": "最小灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "dbThresholdMax",
+          "type": "double",
+          "category": "设置",
+          "description": "最大灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "nOKValue",
+          "type": "int",
+          "category": "设置",
+          "description": "有效灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "nNGValue",
+          "type": "int",
+          "category": "设置",
+          "description": "无效灰度值",
+          "readOnly": false
+        },
+        {
+          "name": "ModelImage",
+          "type": "string",
+          "category": "设置",
+          "description": "模板图片",
+          "readOnly": true
+        }
+      ]
+    },
+    "XLDMatchForm": {
+      "text": "XLD匹配",
+      "width": 1073,
+      "height": 601,
+      "controls": [
+        "hObjectViewer1",
+        "statusStrip1",
+        "tabControl1",
+        "button3",
+        "button2",
+        "toolStrip1"
+      ],
+      "parts": {
+        "tabPage2": {
+          "kind": "TabPage",
+          "text": "查找模板",
+          "x": 4,
+          "y": 25,
+          "width": 364,
+          "height": 468,
+          "tabIndex": 1,
+          "controls": [
+            "textBox1",
+            "numericUpDownGreediness",
+            "label15",
+            "numericUpDownOverlap",
+            "label14",
+            "numericUpDownMatchCount",
+            "label13",
+            "numericUpDownMinScore",
+            "label12",
+            "button1"
+          ]
+        },
+        "textBox1": {
+          "kind": "TextBox",
+          "x": 6,
+          "y": 218,
+          "width": 350,
+          "height": 244,
+          "tabIndex": 57,
+          "readOnly": true,
+          "multiline": true
+        },
+        "numericUpDownGreediness": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 123,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 56
+        },
+        "label15": {
+          "kind": "Label",
+          "text": "贪婪度：",
+          "x": 91,
+          "y": 125,
+          "width": 67,
+          "height": 15,
+          "tabIndex": 55,
+          "autoSize": true
+        },
+        "numericUpDownOverlap": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 92,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 54
+        },
+        "label14": {
+          "kind": "Label",
+          "text": "最大重叠量：",
+          "x": 61,
+          "y": 94,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 53,
+          "autoSize": true
+        },
+        "numericUpDownMatchCount": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 61,
+          "width": 140,
+          "height": 25,
+          "value": 1.0,
+          "tabIndex": 52
+        },
+        "label13": {
+          "kind": "Label",
+          "text": "查找个数：",
+          "x": 76,
+          "y": 63,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 51,
+          "autoSize": true
+        },
+        "numericUpDownMinScore": {
+          "kind": "NumericUpDown",
+          "x": 164,
+          "y": 30,
+          "width": 140,
+          "height": 25,
+          "value": 0.5,
+          "maximum": 1.0,
+          "decimalPlaces": 2,
+          "tabIndex": 50
+        },
+        "label12": {
+          "kind": "Label",
+          "text": "最小匹配度：",
+          "x": 61,
+          "y": 32,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 49,
+          "autoSize": true
+        },
+        "button1": {
+          "kind": "Button",
+          "text": "查找",
+          "x": 164,
+          "y": 164,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 44
+        },
+        "numericUpDownContrastMin": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 235,
+          "width": 140,
+          "height": 25,
+          "value": 5.0,
+          "maximum": 255.0,
+          "tabIndex": 69,
+          "enabled": false
+        },
+        "label11": {
+          "kind": "Label",
+          "text": "最小对比度：",
+          "x": 68,
+          "y": 237,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 68,
+          "autoSize": true
+        },
+        "numericUpDownMinSize": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 266,
+          "width": 140,
+          "height": 25,
+          "value": 0.9,
+          "tabIndex": 67,
+          "enabled": false
+        },
+        "label10": {
+          "kind": "Label",
+          "text": "最小组件尺寸：",
+          "x": 53,
+          "y": 268,
+          "width": 112,
+          "height": 15,
+          "tabIndex": 66,
+          "autoSize": true
+        },
+        "numericUpDownScaleStep": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 359,
+          "width": 140,
+          "height": 25,
+          "maximum": 5.0,
+          "decimalPlaces": 4,
+          "tabIndex": 65,
+          "enabled": false
+        },
+        "label9": {
+          "kind": "Label",
+          "text": "缩放步长：",
+          "x": 83,
+          "y": 361,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 64,
+          "autoSize": true
+        },
+        "checkBoxAuto": {
+          "kind": "CheckBox",
+          "text": "自动匹配",
+          "x": 171,
+          "y": 24,
+          "width": 89,
+          "height": 19,
+          "tabIndex": 63,
+          "checked": true,
+          "autoSize": true
+        },
+        "numericUpDownScaleMax": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 328,
+          "width": 140,
+          "height": 25,
+          "value": 1.1,
+          "maximum": 3.0,
+          "decimalPlaces": 2,
+          "tabIndex": 62
+        },
+        "label7": {
+          "kind": "Label",
+          "text": "最大缩放：",
+          "x": 83,
+          "y": 330,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 61,
+          "autoSize": true
+        },
+        "numericUpDownScaleMin": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 297,
+          "width": 140,
+          "height": 25,
+          "value": 0.9,
+          "maximum": 3.0,
+          "decimalPlaces": 2,
+          "tabIndex": 60
+        },
+        "label8": {
+          "kind": "Label",
+          "text": "最小缩放：",
+          "x": 83,
+          "y": 299,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 59,
+          "autoSize": true
+        },
+        "numericUpDownContrastHigh": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 204,
+          "width": 140,
+          "height": 25,
+          "value": 40.0,
+          "maximum": 255.0,
+          "tabIndex": 58,
+          "enabled": false
+        },
+        "label6": {
+          "kind": "Label",
+          "text": "对比度高：",
+          "x": 83,
+          "y": 206,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 57,
+          "autoSize": true
+        },
+        "numericUpDownContrastLow": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 173,
+          "width": 140,
+          "height": 25,
+          "value": 20.0,
+          "maximum": 255.0,
+          "tabIndex": 56,
+          "enabled": false
+        },
+        "hObjectViewer1": {
+          "kind": "HObjectViewer",
+          "x": 0,
+          "y": 29,
+          "width": 695,
+          "height": 534,
+          "tabIndex": 48,
+          "showToolbar": true
+        },
+        "toolStripStatusLabel1": {
+          "kind": "ToolStripStatusLabel",
+          "width": 0,
+          "height": 17
+        },
+        "label5": {
+          "kind": "Label",
+          "text": "对比度低：",
+          "x": 83,
+          "y": 175,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 55,
+          "autoSize": true
+        },
+        "numericUpDownAngleStep": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 142,
+          "width": 140,
+          "height": 25,
+          "maximum": 0.1962,
+          "decimalPlaces": 4,
+          "tabIndex": 54,
+          "enabled": false
+        },
+        "label3": {
+          "kind": "Label",
+          "text": "角度步长：",
+          "x": 83,
+          "y": 144,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 53,
+          "autoSize": true
+        },
+        "numericUpDownEndAngle": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 111,
+          "width": 140,
+          "height": 25,
+          "value": 5.0,
+          "minimum": -180.0,
+          "maximum": 180.0,
+          "decimalPlaces": 2,
+          "tabIndex": 52
+        },
+        "label2": {
+          "kind": "Label",
+          "text": "终止角度：",
+          "x": 83,
+          "y": 113,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 51,
+          "autoSize": true
+        },
+        "numericUpDownStartAngle": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 80,
+          "width": 140,
+          "height": 25,
+          "value": -5.0,
+          "minimum": -180.0,
+          "maximum": 180.0,
+          "decimalPlaces": 2,
+          "tabIndex": 50
+        },
+        "numericUpDownPyramid": {
+          "kind": "NumericUpDown",
+          "x": 171,
+          "y": 49,
+          "width": 140,
+          "height": 25,
+          "maximum": 10.0,
+          "tabIndex": 48,
+          "enabled": false
+        },
+        "label4": {
+          "kind": "Label",
+          "text": "金字塔等级：",
+          "x": 68,
+          "y": 51,
+          "width": 97,
+          "height": 15,
+          "tabIndex": 47,
+          "autoSize": true
+        },
+        "statusStrip1": {
+          "kind": "StatusStrip",
+          "text": "statusStrip1",
+          "x": 0,
+          "y": 579,
+          "width": 1073,
+          "height": 22,
+          "tabIndex": 52,
+          "items": [
+            "toolStripStatusLabel1"
+          ]
+        },
+        "tabPage1": {
+          "kind": "TabPage",
+          "text": "创建模板",
+          "x": 4,
+          "y": 25,
+          "width": 364,
+          "height": 468,
+          "tabIndex": 0,
+          "controls": [
+            "numericUpDownContrastMin",
+            "label11",
+            "numericUpDownMinSize",
+            "label10",
+            "numericUpDownScaleStep",
+            "label9",
+            "checkBoxAuto",
+            "numericUpDownScaleMax",
+            "label7",
+            "numericUpDownScaleMin",
+            "label8",
+            "numericUpDownContrastHigh",
+            "label6",
+            "numericUpDownContrastLow",
+            "label5",
+            "numericUpDownAngleStep",
+            "label3",
+            "numericUpDownEndAngle",
+            "label2",
+            "numericUpDownStartAngle",
+            "label1",
+            "numericUpDownPyramid",
+            "label4"
+          ]
+        },
+        "label1": {
+          "kind": "Label",
+          "text": "起始角度：",
+          "x": 83,
+          "y": 82,
+          "width": 82,
+          "height": 15,
+          "tabIndex": 49,
+          "autoSize": true
+        },
+        "tabControl1": {
+          "kind": "TabControl",
+          "x": 701,
+          "y": 30,
+          "width": 372,
+          "height": 497,
+          "tabIndex": 51,
+          "controls": [
+            "tabPage1",
+            "tabPage2"
+          ]
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 969,
+          "y": 534,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 50
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 833,
+          "y": 534,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 49
+        },
+        "toolStripMenuItem1": {
+          "kind": "ToolStripMenuItem",
+          "text": "打开文件",
+          "width": 144,
+          "height": 26
+        },
+        "toolStripDropDownButton1": {
+          "kind": "ToolStripDropDownButton",
+          "text": "文件",
+          "width": 43,
+          "height": 24,
+          "dropDownItems": [
+            "toolStripMenuItem1"
+          ]
+        },
+        "toolStrip1": {
+          "kind": "ToolStrip",
+          "text": "toolStrip1",
+          "x": 0,
+          "y": 0,
+          "width": 1073,
+          "height": 27,
+          "tabIndex": 47,
+          "items": [
+            "toolStripDropDownButton1"
+          ]
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "SetInputForm": {
+      "text": "输入设置",
+      "width": 749,
+      "height": 450,
+      "controls": [
+        "button3",
+        "button2",
+        "groupBox3",
+        "groupBox2",
+        "groupBox1"
+      ],
+      "parts": {
+        "groupBox1": {
+          "kind": "GroupBox",
+          "text": "输入参数",
+          "x": 19,
+          "y": 12,
+          "width": 200,
+          "height": 426,
+          "tabIndex": 0,
+          "controls": [
+            "listViewInput"
+          ]
+        },
+        "listViewInput": {
+          "kind": "ListView",
+          "dock": "Fill",
+          "x": 3,
+          "y": 21,
+          "width": 194,
+          "height": 402,
+          "tabIndex": 1
+        },
+        "groupBox2": {
+          "kind": "GroupBox",
+          "text": "可选输入对象",
+          "x": 225,
+          "y": 12,
+          "width": 200,
+          "height": 426,
+          "tabIndex": 1,
+          "controls": [
+            "listViewOutput"
+          ]
+        },
+        "listViewOutput": {
+          "kind": "ListView",
+          "dock": "Fill",
+          "x": 3,
+          "y": 21,
+          "width": 194,
+          "height": 402,
+          "tabIndex": 1
+        },
+        "groupBox3": {
+          "kind": "GroupBox",
+          "text": "对象输出参数",
+          "x": 431,
+          "y": 12,
+          "width": 200,
+          "height": 426,
+          "tabIndex": 2,
+          "controls": [
+            "listViewParameter"
+          ]
+        },
+        "listViewParameter": {
+          "kind": "ListView",
+          "dock": "Fill",
+          "x": 3,
+          "y": 21,
+          "width": 194,
+          "height": 402,
+          "tabIndex": 1
+        },
+        "button3": {
+          "kind": "Button",
+          "text": "取消",
+          "x": 638,
+          "y": 409,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 52
+        },
+        "button2": {
+          "kind": "Button",
+          "text": "确定",
+          "x": 638,
+          "y": 371,
+          "width": 100,
+          "height": 29,
+          "tabIndex": 51
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "ClientSize": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "PropertiesViewer": {
+      "width": 797,
+      "height": 505,
+      "controls": [
+        "panel1"
+      ],
+      "parts": {
+        "propertyGrid1": {
+          "kind": "PropertyGrid",
+          "dock": "Fill",
+          "x": 3,
+          "y": 3,
+          "width": 274,
+          "height": 439,
+          "tabIndex": 0
+        },
+        "panel1": {
+          "kind": "Panel",
+          "dock": "Right",
+          "x": 517,
+          "y": 0,
+          "width": 280,
+          "height": 505,
+          "tabIndex": 1,
+          "controls": [
+            "tableLayoutPanel1"
+          ]
+        },
+        "tableLayoutPanel1": {
+          "kind": "TableLayoutPanel",
+          "dock": "Fill",
+          "x": 0,
+          "y": 0,
+          "width": 280,
+          "height": 505,
+          "tabIndex": 0,
+          "controls": [
+            "propertyGrid1"
+          ]
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "Size": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    },
+    "CompareViewer": {
+      "width": 877,
+      "height": 576,
+      "controls": [
+        "tableLayoutPanel1"
+      ],
+      "parts": {
+        "groupBox1": {
+          "kind": "GroupBox",
+          "text": "原图",
+          "dock": "Fill",
+          "x": 3,
+          "y": 3,
+          "width": 432,
+          "height": 570,
+          "tabIndex": 0,
+          "controls": [
+            "hObjectViewerSource"
+          ]
+        },
+        "hObjectViewerSource": {
+          "kind": "HObjectViewer",
+          "dock": "Fill",
+          "x": 3,
+          "y": 21,
+          "width": 426,
+          "height": 546,
+          "tabIndex": 0,
+          "showToolbar": false
+        },
+        "groupBox2": {
+          "kind": "GroupBox",
+          "text": "处理后",
+          "dock": "Fill",
+          "x": 441,
+          "y": 3,
+          "width": 433,
+          "height": 570,
+          "tabIndex": 1,
+          "controls": [
+            "hObjectViewerCompare"
+          ]
+        },
+        "hObjectViewerCompare": {
+          "kind": "HObjectViewer",
+          "dock": "Fill",
+          "x": 3,
+          "y": 21,
+          "width": 427,
+          "height": 546,
+          "tabIndex": 1,
+          "showToolbar": false
+        },
+        "tableLayoutPanel1": {
+          "kind": "TableLayoutPanel",
+          "dock": "Fill",
+          "x": 0,
+          "y": 0,
+          "width": 877,
+          "height": 576,
+          "tabIndex": 2,
+          "controls": [
+            "groupBox1",
+            "groupBox2"
+          ]
+        },
+        "AutoScaleDimensions": {
+          "kind": "SizeF"
+        },
+        "Size": {
+          "kind": "Size"
+        }
+      },
+      "fields": []
+    }
+  },
+  "tools": [
+    {
+      "name": "二值化",
+      "category": "预处理",
+      "form": "BinaryThresholdFormNew"
+    },
+    {
+      "name": "坐标系转换",
+      "category": "数学工具",
+      "form": "CoordinateConversionForm"
+    },
+    {
+      "name": "延时",
+      "category": "系统工具",
+      "form": "DelayForm"
+    },
+    {
+      "name": "检测树(配方)",
+      "category": "检测流程",
+      "form": "DetectionTreeForm"
+    },
+    {
+      "name": "查找圆",
+      "category": "定位工具",
+      "form": "FindCircleFormNew"
+    },
+    {
+      "name": "查找直线",
+      "category": "定位工具",
+      "form": "FindLineFormNew"
+    },
+    {
+      "name": "从相机获取图像",
+      "category": "图像输入",
+      "form": "GetImageForm"
+    },
+    {
+      "name": "灰度匹配",
+      "category": "定位工具",
+      "form": "GrayMatchForm"
+    },
+    {
+      "name": "滞后性阈值",
+      "category": "预处理",
+      "form": "HysteresisThresholdFormNew"
+    },
+    {
+      "name": "两直线交点",
+      "category": "数学工具",
+      "form": ""
+    },
+    {
+      "name": "局部阈值",
+      "category": "预处理",
+      "form": "LocalThresholdFormNew"
+    },
+    {
+      "name": "非ROI设置",
+      "category": "预处理",
+      "form": "NoROIForm"
+    },
+    {
+      "name": "点到直线交点",
+      "category": "数学工具",
+      "form": ""
+    },
+    {
+      "name": "从文件读取图像",
+      "category": "图像输入",
+      "form": "ReadImageForm"
+    },
+    {
+      "name": "RGB转灰度图",
+      "category": "预处理",
+      "form": "RgbToGrayForm"
+    },
+    {
+      "name": "ROI设置",
+      "category": "预处理",
+      "form": "ROIForm"
+    },
+    {
+      "name": "形状匹配",
+      "category": "定位工具",
+      "form": "ShapeMatchForm"
+    },
+    {
+      "name": "文字显示",
+      "category": "系统工具",
+      "form": "TextShowFormNew"
+    },
+    {
+      "name": "普通阈值分割",
+      "category": "预处理",
+      "form": "ThresholdFormNew"
+    },
+    {
+      "name": "XLD匹配",
+      "category": "定位工具",
+      "form": "XLDMatchForm"
+    }
+  ]
+}

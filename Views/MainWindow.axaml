@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaFrontend.Views.MainWindow" Title="AutomationSystem" Width="1312" Height="889"
+        MinWidth="900" MinHeight="560" WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Border Classes="bar" Padding="6,0">
+      <Menu x:Name="MainMenu" />
+    </Border>
+    <ContentControl x:Name="ToolbarHost" Grid.Row="1" />
+    <ContentControl x:Name="DockHost" Grid.Row="2" Margin="7" />
+    <Border Grid.Row="3" Classes="status">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+        <TextBlock x:Name="StatusText" Text="空闲中" VerticalAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
