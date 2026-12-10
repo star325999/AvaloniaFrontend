@@ -1,0 +1,196 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaFrontend.ViewModels"
+             x:Class="AvaloniaFrontend.Views.DeviceControlView"
+             x:DataType="vm:DeviceControlViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.device-section">
+      <Setter Property="Padding" Value="12" />
+    </Style>
+    <Style Selector="Button.jog">
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="StackPanel.position">
+      <Setter Property="Margin" Value="0,0,16,4" />
+      <Setter Property="Spacing" Value="2" />
+    </Style>
+    <Style Selector="TextBlock.coordinate">
+      <Setter Property="FontFamily" Value="Consolas, monospace" />
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.input-error">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto" Background="{StaticResource WorkspaceBrush}">
+    <Border Classes="bar" Padding="12,8">
+      <StackPanel Spacing="5">
+        <WrapPanel>
+          <TextBlock Classes="caption" Text="当前位置（mm）" Margin="0,0,12,0" />
+          <TextBlock Text="模拟模式" Foreground="{StaticResource AccentBrush}" />
+        </WrapPanel>
+        <WrapPanel>
+          <StackPanel Classes="position">
+            <TextBlock Text="X" />
+            <TextBlock Classes="coordinate" Text="{Binding XPosition}" AutomationProperties.Name="X 轴当前位置" />
+          </StackPanel>
+          <StackPanel Classes="position">
+            <TextBlock Text="Y" />
+            <TextBlock Classes="coordinate" Text="{Binding YPosition}" AutomationProperties.Name="Y 轴当前位置" />
+          </StackPanel>
+          <StackPanel Classes="position">
+            <TextBlock Text="H" />
+            <TextBlock Classes="coordinate" Text="{Binding HPosition}" AutomationProperties.Name="H 轴当前位置" />
+          </StackPanel>
+          <StackPanel Classes="position">
+            <TextBlock Text="T" />
+            <TextBlock Classes="coordinate" Text="{Binding TPosition}" AutomationProperties.Name="T 轴当前位置" />
+          </StackPanel>
+        </WrapPanel>
+      </StackPanel>
+    </Border>
+
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="10" Margin="10" MaxWidth="920">
+        <Border Classes="pane device-section">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="caption" Text="轴点动" />
+            <WrapPanel ItemSpacing="8" LineSpacing="4">
+              <TextBlock VerticalAlignment="Center" Text="步长（mm）" />
+              <TextBox Width="110" Text="{Binding StepText, Mode=TwoWay}" IsEnabled="{Binding !IsMoving}"
+                       AutomationProperties.Name="点动步长（mm）" />
+            </WrapPanel>
+            <TextBlock Classes="input-error" Text="{Binding StepError}"
+                       IsVisible="{Binding StepError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <WrapPanel ItemSpacing="16" LineSpacing="10">
+              <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,Auto,Auto" RowSpacing="4" ColumnSpacing="4">
+                <Button Classes="jog" Content="↖" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.UpLeft}"
+                        ToolTip.Tip="X− / Y−" AutomationProperties.Name="XY 左上点动" />
+                <Button Grid.Column="1" Classes="jog" Content="↑" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.Up}"
+                        ToolTip.Tip="Y−" AutomationProperties.Name="Y 轴负向点动" />
+                <Button Grid.Column="2" Classes="jog" Content="↗" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.UpRight}"
+                        ToolTip.Tip="X+ / Y−" AutomationProperties.Name="XY 右上点动" />
+                <Button Grid.Row="1" Classes="jog" Content="←" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.Left}"
+                        ToolTip.Tip="X−" AutomationProperties.Name="X 轴负向点动" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="XY" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Button Grid.Row="1" Grid.Column="2" Classes="jog" Content="→" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.Right}"
+                        ToolTip.Tip="X+" AutomationProperties.Name="X 轴正向点动" />
+                <Button Grid.Row="2" Classes="jog" Content="↙" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.DownLeft}"
+                        ToolTip.Tip="X− / Y+" AutomationProperties.Name="XY 左下点动" />
+                <Button Grid.Row="2" Grid.Column="1" Classes="jog" Content="↓" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.Down}"
+                        ToolTip.Tip="Y+" AutomationProperties.Name="Y 轴正向点动" />
+                <Button Grid.Row="2" Grid.Column="2" Classes="jog" Content="↘" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.DownRight}"
+                        ToolTip.Tip="X+ / Y+" AutomationProperties.Name="XY 右下点动" />
+              </Grid>
+              <StackPanel Spacing="4">
+                <Button Classes="jog" Content="+" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.HPlus}"
+                        ToolTip.Tip="H 轴正向" AutomationProperties.Name="H 轴正向点动" />
+                <TextBlock Height="32" Text="H" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Button Classes="jog" Content="−" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.HMinus}"
+                        ToolTip.Tip="H 轴负向" AutomationProperties.Name="H 轴负向点动" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <Button Classes="jog" Content="+" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.TPlus}"
+                        ToolTip.Tip="T 轴正向" AutomationProperties.Name="T 轴正向点动" />
+                <TextBlock Height="32" Text="T" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Button Classes="jog" Content="−" Command="{Binding JogCommand}" CommandParameter="{x:Static vm:JogDirection.TMinus}"
+                        ToolTip.Tip="T 轴负向" AutomationProperties.Name="T 轴负向点动" />
+              </StackPanel>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="pane device-section">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="caption" Text="点位（mm）" />
+            <TextBlock Text="先取当前位置或输入坐标，再移动到位。" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding Points}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:DevicePointViewModel">
+                  <StackPanel>
+                    <WrapPanel ItemSpacing="8" LineSpacing="4">
+                      <TextBlock Width="56" Text="{Binding Name}" VerticalAlignment="Center" />
+                      <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Width="14" Text="{Binding FirstLabel}" VerticalAlignment="Center" />
+                        <TextBox Width="104" Text="{Binding First, Mode=TwoWay}"
+                                 AutomationProperties.Name="{Binding FirstAutomationName}" />
+                      </StackPanel>
+                      <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsCorner}">
+                        <TextBlock Width="14" Text="Y" VerticalAlignment="Center" />
+                        <TextBox Width="104" Text="{Binding Second, Mode=TwoWay}"
+                                 AutomationProperties.Name="{Binding SecondAutomationName}" />
+                      </StackPanel>
+                      <Button Content="取当前位置" Command="{Binding CaptureCommand}"
+                              AutomationProperties.Name="{Binding CaptureAutomationName}" />
+                      <Button Content="移动到位" Command="{Binding MoveCommand}"
+                              AutomationProperties.Name="{Binding MoveAutomationName}" />
+                    </WrapPanel>
+                    <TextBlock Classes="input-error" Text="{Binding InputError}"
+                               IsVisible="{Binding InputError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="pane device-section">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="caption" Text="光源" />
+            <CheckBox Content="光源总开关" IsChecked="{Binding MasterLightEnabled, Mode=TwoWay}" />
+            <ItemsControl ItemsSource="{Binding LightSources}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><WrapPanel ItemSpacing="12" LineSpacing="10" /></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LightSourceViewModel">
+                  <Border Classes="pane" Padding="9">
+                    <StackPanel Spacing="6">
+                      <CheckBox Content="{Binding EnableAutomationName}" IsChecked="{Binding IsEnabled, Mode=TwoWay}" />
+                      <TextBlock Text="{Binding OutputStatus}" Foreground="{StaticResource MutedBrush}" />
+                      <Grid ColumnDefinitions="45,91,54" ColumnSpacing="8">
+                        <TextBlock Grid.Column="1" Text="亮度 (0–255)" />
+                        <TextBlock Grid.Column="2" Text="输出" HorizontalAlignment="Right" />
+                      </Grid>
+                      <ItemsControl ItemsSource="{Binding Channels}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate><StackPanel Spacing="4" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:LightChannelViewModel">
+                            <Grid ColumnDefinitions="45,91,54" ColumnSpacing="8">
+                              <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                              <NumericUpDown Grid.Column="1" Minimum="0" Maximum="255" Increment="1"
+                                             ClipValueToMinMax="True" FormatString="F0" ParsingNumberStyle="Integer"
+                                             Value="{Binding Brightness, Mode=TwoWay}" TextAlignment="Right"
+                                             AutomationProperties.Name="{Binding BrightnessAutomationName}" />
+                              <TextBlock Grid.Column="2" Text="{Binding Output}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Border Grid.Row="2" Classes="status">
+      <TextBlock Text="{Binding MotionStatus}" TextWrapping="Wrap" />
+    </Border>
+  </Grid>
+</UserControl>

@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using AvaloniaFrontend.Controls;
+using AvaloniaFrontend.ViewModels;
 using Dock.Model.Core;
 
 namespace AvaloniaFrontend.Views;
@@ -18,9 +19,11 @@ public sealed partial class MainWindow : Window
     private readonly MenuItem _viewMenu = Ui.Item("视图");
     private readonly MenuItem _historyMenu = Ui.Item("历史记录");
     private readonly Button[] _flowButtons;
+    private readonly DeviceControlViewModel _deviceControl = new();
     private DockWorkspace? _dock;
     private DetectionWorkspace? _detectionWorkspace;
     private IDockable _workbench = null!;
+    private IDockable _deviceControlDocument = null!;
     private RunState _flowState;
     private string? _project;
 
@@ -49,8 +52,10 @@ public sealed partial class MainWindow : Window
         ToolbarHost.Content = Ui.Bar(Ui.Icon("新建工程", "folder_new", NewProject),
             Ui.Icon("打开工程", "file", async () => await OpenProject()),
             Ui.Icon("保存工程", "save", async () => await SaveProject(false)), Ui.Divider(),
-            _flowButtons[0], _flowButtons[1], _flowButtons[2]);
+            _flowButtons[0], _flowButtons[1], _flowButtons[2], Ui.Divider(),
+            Ui.Button("设备控制", () => _dock?.ShowPane(_deviceControlDocument), tool: true, glyph: "⚙"));
 
+        Closed += (_, _) => _deviceControl.CancelMotion();
         ResetDocuments();
         RefreshHistory();
         RefreshRunButtons();
@@ -58,6 +63,7 @@ public sealed partial class MainWindow : Window
 
     private void ResetDocuments()
     {
+        _deviceControl.CancelMotion();
         _detectionWorkspace?.CloseFloatingWindows();
         _dock?.CloseFloatingWindows();
 
@@ -76,7 +82,10 @@ public sealed partial class MainWindow : Window
         var messages = DockWorkspace.Documents(errors, errors);
         messages.Proportion = .2;
         var layout = DockWorkspace.Split(Orientation.Vertical, documents, messages);
-        _dock = new DockWorkspace("main", layout, errors, camera, image, _workbench);
+        _deviceControlDocument = DockWorkspace.Document("device-control", "设备控制",
+            new DeviceControlView { DataContext = _deviceControl });
+        _dock = new DockWorkspace("main", layout, errors, camera, image, _workbench, _deviceControlDocument);
+        _dock.ObservePaneClosed(_deviceControlDocument, _deviceControl.CancelMotion);
         _dock.SetViewMenu(_viewMenu);
         DockHost.Content = _dock;
     }

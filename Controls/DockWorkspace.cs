@@ -97,6 +97,20 @@ internal sealed class DockWorkspace : DockControl
 
     public void ShowPane(IDockable pane) => SetVisible(pane, true);
 
+    public void ObservePaneClosed(IDockable pane, Action closed)
+    {
+        void CheckAfterLayoutChange() => Dispatcher.UIThread.Post(() =>
+        {
+            if (!IsShown(pane)) closed();
+        });
+
+        _factory.DockableHidden += (_, args) =>
+        {
+            if (args.Dockable == pane) CheckAfterLayoutChange();
+        };
+        _factory.WindowRemoved += (_, _) => CheckAfterLayoutChange();
+    }
+
     private void SetVisible(IDockable pane, bool visible)
     {
         if (visible)
