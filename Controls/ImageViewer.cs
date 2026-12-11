@@ -11,6 +11,7 @@ namespace AvaloniaFrontend.Controls;
 internal sealed class ImageViewer : UserControl
 {
     private readonly Viewport _viewport;
+    private bool _ownsImage;
     private readonly TextBlock _size = Ui.Label("");
     private readonly TextBlock _position = Ui.Label("");
     private readonly TextBlock _channels = Ui.Label("");
@@ -21,8 +22,8 @@ internal sealed class ImageViewer : UserControl
     {
         _viewport = new Viewport(inspectionRegions);
         _viewport.InspectionRegionDrawn += (kind, bounds) => InspectionRegionDrawn?.Invoke(kind, bounds);
-        _viewport.InspectionRegionPicked += region => InspectionRegionPicked?.Invoke(region);
-        _viewport.InspectionRegionEdited += (region, bounds) => InspectionRegionEdited?.Invoke(region, bounds);
+        _viewport.RegionsPicked += region => RegionsPicked?.Invoke(region);
+        _viewport.RegionsEdited += changes => RegionsEdited?.Invoke(changes);
         _viewport.InspectionDrawingEnded += () => InspectionDrawingEnded?.Invoke();
         _viewport.PointerMoved += (_, e) =>
         {
@@ -58,16 +59,30 @@ internal sealed class ImageViewer : UserControl
 
     public Func<Task<bool>>? ConfirmImageReplacement { get; set; }
     public event Action? ImageChanged;
+    public event Action<byte[]>? FileImageLoaded;
     public event Action<InspectionRegionKind, PixelRect>? InspectionRegionDrawn;
-    public event Action<InspectionRegion?>? InspectionRegionPicked;
-    public event Action<InspectionRegion, PixelRect>? InspectionRegionEdited;
+    public event Action<IReadOnlyList<InspectionRegion>>? RegionsPicked;
+    public event Action<IReadOnlyDictionary<InspectionRegion, PixelRect>>? RegionsEdited;
     public event Action? InspectionDrawingEnded;
 
     public void DrawInspectionRegion(InspectionRegionKind kind) => _viewport.DrawInspectionRegion(kind);
 
-    public void ShowInspectionRegions(IReadOnlyList<InspectionRegion> regions, InspectionRegion? selected) =>
+    public void ShowInspectionRegions(IReadOnlyList<InspectionRegion> regions, IEnumerable<InspectionRegion> selected) =>
         _viewport.ShowInspectionRegions(regions, selected);
 
+    public event Action<IReadOnlyCollection<InspectionRegion>>? DeleteRegionsRequested
+    {
+        add => _viewport.DeleteRegionsRequested += value;
+        remove => _viewport.DeleteRegionsRequested -= value;
+    }
+
+    public bool CanEditRegions { set => _viewport.CanEditRegions = value; }
+    public event Action<InspectionRegion>? RegionOpened
+    {
+        add => _viewport.RegionOpened += value;
+        remove => _viewport.RegionOpened -= value;
+    }
+    public PixelSize ImageSize => _viewport.Bitmap?.PixelSize ?? default;
     public bool HasImage => _viewport.Bitmap is not null;
     public bool ShowCross { set { _viewport.ShowCross = value; _viewport.InvalidateVisual(); } }
     public bool SetCross { set => _viewport.SetCross = value; }
@@ -93,7 +108,15 @@ internal sealed class ImageViewer : UserControl
         {
             if (ConfirmImageReplacement is { } confirm && !await confirm()) return false;
             await using var stream = await file.OpenReadAsync();
-            Load(stream);
+            if (FileImageLoaded is null) Load(stream);
+            else
+            {
+                using var buffer = new MemoryStream();
+                await stream.CopyToAsync(buffer);
+                buffer.Position = 0;
+                Load(buffer);
+                FileImageLoaded(buffer.ToArray());
+            }
             return true;
         }
         catch (Exception ex)
@@ -105,15 +128,41 @@ internal sealed class ImageViewer : UserControl
 
     public void Load(Stream stream)
     {
-        var image = new Bitmap(stream);
+        SetImage(new Bitmap(stream));
+    }
+
+    public void ClearImage()
+    {
         _viewport.CancelInspectionDrawing();
-        _viewport.Bitmap?.Dispose();
-        _viewport.Bitmap = image;
+        if (_ownsImage) _viewport.Bitmap?.Dispose();
+        _ownsImage = false;
+        _viewport.Bitmap = null;
         _viewport.Remove(true);
         _viewport.Fit();
+        _size.Text = _channels.Text = _value.Text = _position.Text = "";
+    }
+
+    public void SetImage(Bitmap image, bool fit = true)
+    {
+        _viewport.CancelInspectionDrawing();
+        _viewport.Bitmap?.Dispose();
+        _ownsImage = true;
+        _viewport.Bitmap = image;
+        _viewport.Remove(true);
+        if (fit) _viewport.Fit();
         _size.Text = $"{image.PixelSize.Width} × {image.PixelSize.Height}";
         _channels.Text = "图像";
         ImageChanged?.Invoke();
+    }
+
+    public void ShowCameraFrame(Bitmap? image)
+    {
+        if (ReferenceEquals(_viewport.Bitmap, image)) return;
+        if (_ownsImage) _viewport.Bitmap?.Dispose();
+        _ownsImage = false;
+        _viewport.Bitmap = image;
+        _size.Text = image is null ? "" : $"{image.PixelSize.Width} × {image.PixelSize.Height}";
+        _viewport.InvalidateVisual();
     }
 
     public async Task Save(bool capture, string? command = null)
@@ -153,12 +202,20 @@ internal sealed class ImageViewer : UserControl
         private readonly bool _inspectionRegions;
         private readonly List<(string Kind, Rect Rect)> _regions = [];
         private IReadOnlyList<InspectionRegion> _inspectionOverlays = Array.Empty<InspectionRegion>();
-        private InspectionRegion? _selectedOverlay;
+        private HashSet<InspectionRegion> _selection = [];
+        private Point? _marqueeStart;
+        private Point _marqueeEnd;
+        private readonly Dictionary<string, FormattedText> _labels = [];
+        private static readonly Pen MarqueePen = new(Brushes.Gold, 1, DashStyle.Dash);
+        private static readonly IBrush MarqueeFill = new SolidColorBrush(Color.FromArgb(32, 255, 215, 0));
         private InspectionRegionKind? _drawKind;
         private IPointer? _regionPointer;
         private Point _drawStart;
         private PixelRect? _draft;
-        private InspectionRegionEdit? _edit;
+        private RegionDrag? _edit;
+        private Point _pressPosition;
+        private bool _dragMoved;
+        private bool _openOnClick;
         private readonly byte[] _pixel = new byte[4];
         private Vector _offset;
         private double _zoom = 1;
@@ -178,10 +235,14 @@ internal sealed class ImageViewer : UserControl
         }
 
         public event Action<InspectionRegionKind, PixelRect>? InspectionRegionDrawn;
-        public event Action<InspectionRegion?>? InspectionRegionPicked;
-        public event Action<InspectionRegion, PixelRect>? InspectionRegionEdited;
+        public event Action<IReadOnlyList<InspectionRegion>>? RegionsPicked;
+        public event Action<IReadOnlyDictionary<InspectionRegion, PixelRect>>? RegionsEdited;
         public event Action? InspectionDrawingEnded;
 
+        public event Action<IReadOnlyCollection<InspectionRegion>>? DeleteRegionsRequested;
+
+        public bool CanEditRegions { get; set; } = true;
+        public event Action<InspectionRegion>? RegionOpened;
         public Bitmap? Bitmap { get; set; }
         public bool ShowCross { get; set; }
         public bool SetCross { get; set; }
@@ -200,12 +261,13 @@ internal sealed class ImageViewer : UserControl
 
         public void CancelInspectionDrawing()
         {
-            if (_drawKind is null && _edit is null) return;
+            if (_drawKind is null && _edit is null && _marqueeStart is null) return;
             bool drawing = _drawKind is not null;
             var pointer = _regionPointer;
             _regionPointer = null;
             _drawKind = null;
             _edit = null;
+            _marqueeStart = null;
             _draft = null;
             ClearValue(CursorProperty);
             pointer?.Capture(null);
@@ -213,10 +275,11 @@ internal sealed class ImageViewer : UserControl
             if (drawing) InspectionDrawingEnded?.Invoke();
         }
 
-        public void ShowInspectionRegions(IReadOnlyList<InspectionRegion> regions, InspectionRegion? selected)
+        public void ShowInspectionRegions(IReadOnlyList<InspectionRegion> regions, IEnumerable<InspectionRegion> selected)
         {
+            if (!ReferenceEquals(_inspectionOverlays, regions)) _labels.Clear();
             _inspectionOverlays = regions;
-            _selectedOverlay = selected;
+            _selection = selected.ToHashSet();
             InvalidateVisual();
         }
 
@@ -296,13 +359,19 @@ internal sealed class ImageViewer : UserControl
 
                 foreach (var overlay in _inspectionOverlays)
                 {
-                    if (!ReferenceEquals(overlay, _selectedOverlay) && !ReferenceEquals(overlay, _edit?.Region))
-                        DrawInspectionOverlay(context, rect, overlay.Bounds, RegionPen(overlay.Kind));
+                    var frame = OverlayRect(rect, _edit?.BoundsOf(overlay) ?? overlay.Bounds);
+                    if (!frame.Intersects(bounds)) continue;
+                    var pen = OverlayPen(overlay);
+                    context.DrawRectangle(null, _selection.Contains(overlay) ? SelectionPen : pen, frame);
+                    if (overlay.Caption is not { } caption) continue;
+                    if (!_labels.TryGetValue(caption, out var label))
+                        _labels[caption] = label = new FormattedText(caption, System.Globalization.CultureInfo.CurrentCulture,
+                            FlowDirection.LeftToRight, Typeface.Default, 12, Brushes.White);
+                    context.FillRectangle(pen.Brush!, new Rect(frame.X, frame.Y, label.Width + 8, label.Height + 2));
+                    context.DrawText(label, frame.TopLeft + new Vector(4, 1));
                 }
-                if (_edit is { } edit)
-                    DrawInspectionOverlay(context, rect, _draft ?? edit.Region.Bounds, SelectionPen, handles: true);
-                else if (_selectedOverlay is { } selected)
-                    DrawInspectionOverlay(context, rect, selected.Bounds, SelectionPen, handles: true);
+                if (_marqueeStart is { } start)
+                    context.DrawRectangle(MarqueeFill, MarqueePen, new Rect(start, _marqueeEnd).Normalize());
                 if (_draft is { } draft && _drawKind is { } drawKind)
                     DrawInspectionOverlay(context, rect, draft, RegionPen(drawKind));
             }
@@ -327,7 +396,15 @@ internal sealed class ImageViewer : UserControl
             var button = point.Properties.PointerUpdateKind;
             if (_inspectionRegions && button == PointerUpdateKind.LeftButtonPressed)
             {
-                if (Bitmap is not null && _drawKind is not null)
+                if (Bitmap is not null && CanEditRegions && e.KeyModifiers.HasFlag(KeyModifiers.Control))
+                {
+                    CancelInspectionDrawing();
+                    _marqueeStart = _marqueeEnd = position;
+                    _regionPointer = e.Pointer;
+                    Focus();
+                    e.Pointer.Capture(this);
+                }
+                else if (Bitmap is not null && _drawKind is not null)
                 {
                     if (ImageRect.Contains(position))
                     {
@@ -338,10 +415,15 @@ internal sealed class ImageViewer : UserControl
                 }
                 else if (Bitmap is not null && HitRegion(position) is { } hit)
                 {
-                    InspectionRegionPicked?.Invoke(hit.Region);
-                    _edit = new InspectionRegionEdit(hit.Region, hit.Edges, InspectionPixel(position));
+                    if (!_selection.Contains(hit.Region) || _selection.Count == 1)
+                        RegionsPicked?.Invoke([hit.Region]);
+                    _openOnClick = e.ClickCount == 2 && _selection.Count == 1 && RegionOpened is not null;
+                    if (!CanEditRegions) { e.Handled = true; return; }
+                    _pressPosition = position;
+                    _dragMoved = false;
+                    _edit = new RegionDrag(hit.Region, hit.Edges, InspectionPixel(position), _selection);
                     _regionPointer = e.Pointer;
-                    Cursor = EditCursor(hit.Edges);
+                    Cursor = _edit.IsGroup ? MoveCursor : EditCursor(hit.Edges);
                     Focus();
                     e.Pointer.Capture(this);
                 }
@@ -383,9 +465,13 @@ internal sealed class ImageViewer : UserControl
             var position = e.GetPosition(this);
             if (e.Pointer == _regionPointer)
             {
-                _draft = _edit is { } edit
-                    ? edit.At(InspectionPixel(position), Bitmap!.PixelSize)
-                    : InspectionBounds(position);
+                if (_marqueeStart.HasValue) _marqueeEnd = position;
+                else if (_edit is { } edit)
+                {
+                    _dragMoved |= ((Vector)(position - _pressPosition)).Length > 3;
+                    edit.Update(InspectionPixel(position), Bitmap!.PixelSize);
+                }
+                else _draft = InspectionBounds(position);
                 InvalidateVisual();
                 e.Handled = true;
                 return;
@@ -408,11 +494,30 @@ internal sealed class ImageViewer : UserControl
             var position = e.GetPosition(this);
             if (e.Pointer == _regionPointer && e.InitialPressMouseButton == MouseButton.Left)
             {
-                if (_edit is { } edit)
+                if (_marqueeStart is { } start)
                 {
-                    var bounds = edit.At(InspectionPixel(position), Bitmap!.PixelSize);
                     CancelInspectionDrawing();
-                    if (bounds != edit.Region.Bounds) InspectionRegionEdited?.Invoke(edit.Region, bounds);
+                    var next = _selection.ToList();
+                    if (((Vector)(position - start)).Length < 4)
+                    {
+                        if (HitRegion(position) is { } hit && !next.Remove(hit.Region)) next.Add(hit.Region);
+                    }
+                    else
+                    {
+                        var area = new Rect(start, position).Normalize();
+                        next.AddRange(_inspectionOverlays.Where(r => r.IsSelectable && !_selection.Contains(r) &&
+                            area.Intersects(OverlayRect(ImageRect, r.Bounds))));
+                    }
+                    RegionsPicked?.Invoke(next);
+                }
+                else if (_edit is { } edit)
+                {
+                    edit.Update(InspectionPixel(position), Bitmap!.PixelSize);
+                    var changes = edit.Changes();
+                    CancelInspectionDrawing();
+                    if (changes.Count > 0) RegionsEdited?.Invoke(changes);
+                    else if (_openOnClick && !_dragMoved) RegionOpened?.Invoke(edit.Anchor);
+                    else if (edit.IsGroup && !_dragMoved) RegionsPicked?.Invoke([edit.Anchor]);
                 }
                 else if (_drawKind is { } kind)
                 {
@@ -430,7 +535,7 @@ internal sealed class ImageViewer : UserControl
             _offset = _panOffset + finalDelta;
             _panPointer = null;
             e.Pointer.Capture(null);
-            if (clearSelection) InspectionRegionPicked?.Invoke(null);
+            if (clearSelection) RegionsPicked?.Invoke([]);
             UpdateInspectionCursor(position);
             InvalidateVisual();
             if (_inspectionRegions) e.Handled = true;
@@ -460,7 +565,14 @@ internal sealed class ImageViewer : UserControl
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
-            if (e.Key != Key.Escape || (_drawKind is null && _edit is null)) return;
+            if (CanEditRegions && e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None &&
+                _selection.Count > 0 && _drawKind is null && _regionPointer is null && DeleteRegionsRequested is not null)
+            {
+                e.Handled = true;
+                DeleteRegionsRequested(_selection);
+                return;
+            }
+            if (e.Key != Key.Escape || (_drawKind is null && _edit is null && _marqueeStart is null)) return;
             CancelInspectionDrawing();
             e.Handled = true;
         }
@@ -480,7 +592,7 @@ internal sealed class ImageViewer : UserControl
         {
             if (!_inspectionRegions || Bitmap is null) return;
             Cursor = _drawKind is not null ? InspectionCursor :
-                HitRegion(position) is { } hit ? EditCursor(hit.Edges) : PanCursor;
+                HitRegion(position) is { } hit ? (CanEditRegions ? (_selection.Count > 1 && _selection.Contains(hit.Region) ? MoveCursor : EditCursor(hit.Edges)) : PanCursor) : PanCursor;
         }
 
         private (InspectionRegion Region, InspectionEdges Edges)? HitRegion(Point position)
@@ -494,6 +606,7 @@ internal sealed class ImageViewer : UserControl
             for (int index = _inspectionOverlays.Count - 1; index >= 0; index--)
             {
                 var region = _inspectionOverlays[index];
+                if (!region.IsSelectable) continue;
                 var displayed = OverlayRect(image, region.Bounds);
                 if (!displayed.Inflate(ResizeMargin).Contains(position)) continue;
 
@@ -559,6 +672,14 @@ internal sealed class ImageViewer : UserControl
             return new PixelRect(left, top, right - left, bottom - top);
         }
 
+        private static readonly Dictionary<string, Pen> MapPens = new();
+        private static Pen OverlayPen(InspectionRegion region)
+        {
+            if (region.BrushKey is not { } key) return RegionPen(region.Kind);
+            if (!MapPens.TryGetValue(key, out var pen)) MapPens[key] = pen = new Pen(Ui.Brush(key), 2);
+            return pen;
+        }
+
         private static Pen RegionPen(InspectionRegionKind kind) => kind == InspectionRegionKind.Mark ? MarkPen : RoiPen;
 
         private Rect OverlayRect(Rect displayedImage, PixelRect region)
@@ -570,22 +691,7 @@ internal sealed class ImageViewer : UserControl
             return new Rect(displayedImage.X + x * scale, displayedImage.Y + y * scale, region.Width * scale, region.Height * scale);
         }
 
-        private void DrawInspectionOverlay(DrawingContext context, Rect displayedImage, PixelRect region, Pen pen, bool handles = false)
-        {
-            var frame = OverlayRect(displayedImage, region);
-            context.DrawRectangle(null, pen, frame);
-            if (!handles) return;
-            DrawHandle(frame.TopLeft);
-            DrawHandle(frame.TopRight);
-            DrawHandle(frame.BottomLeft);
-            DrawHandle(frame.BottomRight);
-            DrawHandle(new Point(frame.Center.X, frame.Y));
-            DrawHandle(new Point(frame.Center.X, frame.Bottom));
-            DrawHandle(new Point(frame.X, frame.Center.Y));
-            DrawHandle(new Point(frame.Right, frame.Center.Y));
-
-            void DrawHandle(Point center) =>
-                context.FillRectangle(Brushes.Gold, new Rect(center.X - 2.5, center.Y - 2.5, 5, 5));
-        }
+        private void DrawInspectionOverlay(DrawingContext context, Rect displayedImage, PixelRect region, Pen pen) =>
+            context.DrawRectangle(null, pen, OverlayRect(displayedImage, region));
     }
 }

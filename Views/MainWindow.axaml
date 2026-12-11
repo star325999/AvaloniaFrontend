@@ -8,10 +8,24 @@
     <ContentControl x:Name="ToolbarHost" Grid.Row="1" />
     <ContentControl x:Name="DockHost" Grid.Row="2" Margin="7" />
     <Border Grid.Row="3" Classes="status">
-      <StackPanel Orientation="Horizontal" Spacing="8">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
         <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" />
-        <TextBlock x:Name="StatusText" Text="空闲中" VerticalAlignment="Center" />
-      </StackPanel>
+        <TextBlock Grid.Column="1" x:Name="StatusText" Text="模拟模式" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="18">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Ellipse x:Name="CameraLamp" Width="9" Height="9" VerticalAlignment="Center" />
+            <TextBlock x:Name="CameraState" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Ellipse x:Name="LightLamp" Width="9" Height="9" VerticalAlignment="Center" />
+            <TextBlock x:Name="LightState" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Ellipse x:Name="MotionLamp" Width="9" Height="9" VerticalAlignment="Center" />
+            <TextBlock x:Name="MotionState" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
     </Border>
   </Grid>
 </Window>

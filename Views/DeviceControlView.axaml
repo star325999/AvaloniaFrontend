@@ -107,9 +107,9 @@
           </StackPanel>
         </Border>
 
-        <Border Classes="pane device-section">
+        <Border x:Name="CapturePoints" IsVisible="False" Classes="pane device-section">
           <StackPanel Spacing="8">
-            <TextBlock Classes="caption" Text="点位（mm）" />
+            <TextBlock Classes="caption" Text="整图拍摄点位（mm）" />
             <TextBlock Text="先取当前位置或输入坐标，再移动到位。" TextWrapping="Wrap" />
             <ItemsControl ItemsSource="{Binding Points}">
               <ItemsControl.ItemsPanel>
@@ -171,7 +171,7 @@
                             <Grid ColumnDefinitions="45,91,54" ColumnSpacing="8">
                               <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
                               <NumericUpDown Grid.Column="1" Minimum="0" Maximum="255" Increment="1"
-                                             ClipValueToMinMax="True" FormatString="F0" ParsingNumberStyle="Integer"
+                                             ShowButtonSpinner="False" ClipValueToMinMax="True" FormatString="F0" ParsingNumberStyle="Integer"
                                              Value="{Binding Brightness, Mode=TwoWay}" TextAlignment="Right"
                                              AutomationProperties.Name="{Binding BrightnessAutomationName}" />
                               <TextBlock Grid.Column="2" Text="{Binding Output}" HorizontalAlignment="Right" VerticalAlignment="Center" />

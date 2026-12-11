@@ -25,6 +25,11 @@
     <SolidColorBrush x:Key="TextBrush">#162B40</SolidColorBrush>
     <SolidColorBrush x:Key="MutedBrush">#526A80</SolidColorBrush>
     <SolidColorBrush x:Key="AccentBrush">#185B9D</SolidColorBrush>
+    <SolidColorBrush x:Key="MapReadyBrush">#385A73</SolidColorBrush>
+    <SolidColorBrush x:Key="MapActiveBrush">#975000</SolidColorBrush>
+    <SolidColorBrush x:Key="MapOkBrush">#116853</SolidColorBrush>
+    <SolidColorBrush x:Key="MapNgBrush">#9D3745</SolidColorBrush>
+    <SolidColorBrush x:Key="MapSkipBrush">#5A5D65</SolidColorBrush>
     <SolidColorBrush x:Key="ImageBrush">#131E2D</SolidColorBrush>
   </Application.Resources>
   <Application.Styles>

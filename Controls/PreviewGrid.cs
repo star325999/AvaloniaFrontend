@@ -1,3 +1,4 @@
+using AvaloniaFrontend.Models;
 using Avalonia.Controls;
 using Avalonia.Data;
 using System.Collections.ObjectModel;
@@ -35,10 +36,4 @@ internal sealed class PreviewGrid : DataGrid
     {
         if (SelectedItem is Cells row && ItemsSource is ObservableCollection<Cells> rows) rows.Remove(row);
     }
-}
-
-internal sealed class Cells(params string[] values)
-{
-    public string this[int index] { get => values[index]; set => values[index] = value; }
-    public Cells Copy() => new((string[])values.Clone());
 }

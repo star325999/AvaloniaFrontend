@@ -131,10 +131,10 @@ internal static class Ui
         await dialog.ShowDialog(owner);
     }
 
-    public static Task<bool> Dialog(Window owner, string title, Control content, Func<bool> apply, double width = 380, double height = 0)
+    public static Task<bool> Dialog(Window owner, string title, Control content, Func<bool> apply, double width = 380, double height = double.NaN)
     {
         var dialog = Window(title, null, width, height);
-        if (height == 0) dialog.SizeToContent = SizeToContent.Height;
+        if (double.IsNaN(height)) dialog.SizeToContent = SizeToContent.Height;
         dialog.CanResize = false;
         var ok = Button("确定", () => { if (apply()) dialog.Close(true); });
         ok.IsDefault = true;

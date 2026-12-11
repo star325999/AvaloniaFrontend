@@ -8,42 +8,13 @@ using AvaloniaFrontend.Models;
 using System.Collections.ObjectModel;
 using Dock.Model.Core;
 
+using Node = AvaloniaFrontend.Models.ProgramNode;
+
 namespace AvaloniaFrontend.Views;
 
 internal sealed class DetectionWorkspace : UserControl
 {
     internal const string DockGroup = "inspection-workspace";
-
-    private sealed class Node(string name, string algorithm, string type = "通用")
-    {
-        public string Name = name;
-        public string Algorithm = algorithm;
-        public string Type = type;
-        public bool Enabled = true;
-        public bool Ng = true;
-        public bool Output = true;
-        public string Condition = "父节点OK";
-        public string Measurement = "";
-        public string Lower = "";
-        public string Upper = "";
-        public string Reference = "";
-        public decimal[] Window = new decimal[5];
-        public InspectionRegion? Region;
-        public List<Node> Children = [];
-        public int NextAlgorithm = 1;
-        public ObservableCollection<Cells> Parameters = [];
-        public ObservableCollection<Cells> Thresholds = [];
-
-        public Node Copy()
-        {
-            var clone = (Node)MemberwiseClone();
-            clone.Window = (decimal[])Window.Clone();
-            clone.Children = new(Children.Select(child => child.Copy()));
-            clone.Parameters = new(Parameters.Select(cell => cell.Copy()));
-            clone.Thresholds = new(Thresholds.Select(cell => cell.Copy()));
-            return clone;
-        }
-    }
 
     private static readonly (string Category, string[] Names)[] BuiltInAlgorithms =
     [
@@ -55,11 +26,11 @@ internal sealed class DetectionWorkspace : UserControl
     private static readonly string[] Conditions = ["始终执行", "父节点OK", "测量值满足", "引用节点OK", "引用测量满足"];
     private static readonly FilePickerFileType JsonFiles = new("配方 JSON") { Patterns = ["*.json"] };
 
-    private readonly List<Node> _roots = [];
+    private List<Node> _roots = [];
     private readonly TreeView _tree = new() { MinWidth = 120 };
     private readonly ImageViewer _image;
     private readonly Border _properties = new();
-    private readonly TextBlock _status = Ui.Label("检测工作区就绪");
+    private readonly TextBlock _status = Ui.Label("AI编程就绪");
     private readonly TextBlock _summary = Ui.Label("尚未执行检测");
     private readonly PreviewGrid _params = new(false, "参数名", "参数值");
     private readonly PreviewGrid _thresholds = new(false, "测量值", "下限", "上限");
@@ -68,11 +39,13 @@ internal sealed class DetectionWorkspace : UserControl
     private readonly Button _addNode;
     private readonly Button _drawRoi;
     private readonly Button _drawMark;
+    private bool _selectingFromCanvas;
     private Node? _selected;
     private string _recipe = "检测配方";
     private readonly bool _editor;
     private bool _previewImageSelected;
     private readonly DockWorkspace? _dock;
+    private byte[]? _reference;
     private int _nextRoi = 1;
     private int _nextMark = 1;
 
@@ -85,7 +58,10 @@ internal sealed class DetectionWorkspace : UserControl
         _addNode = Tool(editor ? "添加子节点" : "添加算法", AddNode);
         _drawRoi = Tool("ROI", () => BeginRegion(InspectionRegionKind.Roi));
         _drawMark = Tool("Mark", () => BeginRegion(InspectionRegionKind.Mark));
-        _tree.SelectionChanged += (_, _) => Select(_tree.SelectedItem as TreeViewItem);
+        _tree.SelectionChanged += (_, _) =>
+        {
+            if (!_selectingFromCanvas) Select(_tree.SelectedItem as TreeViewItem);
+        };
 
         var treePanel = Ui.Frame(Ui.Bar(Tool("导入配方", async () => await Import(_tree)), Tool("导出配方", async () => await Export(_tree)),
             _addNode, Tool("克隆", Clone), Tool("删除", Delete)), _tree);
@@ -112,8 +88,16 @@ internal sealed class DetectionWorkspace : UserControl
             _image.ConfirmImageReplacement = ConfirmImageReplacement;
             _image.ImageChanged += OnImageChanged;
             _image.InspectionRegionDrawn += AddRegion;
-            _image.InspectionRegionPicked += PickRegion;
-            _image.InspectionRegionEdited += UpdateRegion;
+            _image.FileImageLoaded += bytes => _reference = bytes;
+            _image.RegionsPicked += PickRegions;
+            _image.RegionsEdited += UpdateRegions;
+            _image.DeleteRegionsRequested += DeleteRegions;
+            _tree.KeyDown += (_, e) =>
+            {
+                if (e.Key != Key.Delete || e.KeyModifiers != KeyModifiers.None || _selected?.Region is not { } region) return;
+                DeleteRegions([region]);
+                e.Handled = true;
+            };
             _image.InspectionDrawingEnded += EndRegionDrawing;
             var imagePanel = Ui.Frame(Ui.Bar(Tool("选择图片", async () => await ChooseImage()), Tool("适应窗口", _image.Fit),
                 Tool("放大", () => _image.Zoom(1.25)), Tool("缩小", () => _image.Zoom(.8)), Ui.Divider(), _drawRoi, _drawMark), _image);
@@ -139,6 +123,28 @@ internal sealed class DetectionWorkspace : UserControl
         }
         RefreshTree();
     }
+
+    internal void LoadProgram(ChipProgram program, byte[] croppedImage)
+    {
+        using var stream = new MemoryStream(program.Reference ?? croppedImage, writable: false);
+        // Detach the previous draft before ImageChanged clears the active reference.
+        _roots = [];
+        _image.Load(stream);
+        _reference = program.Reference;
+        _roots = program.Roots;
+        _nextRoi = program.NextRoi;
+        _nextMark = program.NextMark;
+        RefreshTree();
+    }
+
+    internal ChipProgram ReadProgram() => new()
+    {
+        Reference = _reference,
+        CanvasSize = _image.ImageSize,
+        Roots = _roots,
+        NextRoi = _nextRoi,
+        NextMark = _nextMark
+    };
 
     internal void CloseFloatingWindows() => _dock?.CloseFloatingWindows();
 
@@ -167,7 +173,7 @@ internal sealed class DetectionWorkspace : UserControl
         e.Handled = true;
     }
 
-    private void RefreshTree(Node? selected = null)
+    private void RefreshTree(Node? selected = null, bool clearSelection = false)
     {
         _tree.Items.Clear();
         TreeViewItem? selection = null;
@@ -179,7 +185,7 @@ internal sealed class DetectionWorkspace : UserControl
             return item;
         }
         foreach (var node in _roots) _tree.Items.Add(Create(node));
-        _tree.SelectedItem = selection ?? _tree.Items.OfType<TreeViewItem>().FirstOrDefault();
+        _tree.SelectedItem = clearSelection ? null : selection ?? _tree.Items.OfType<TreeViewItem>().FirstOrDefault();
         Select(_tree.SelectedItem as TreeViewItem);
         _status.Text = $"配方：{_recipe}，根节点 {_roots.Count} 个";
     }
@@ -189,7 +195,7 @@ internal sealed class DetectionWorkspace : UserControl
 
     private static string AlgorithmLabel(Node? node) => string.IsNullOrEmpty(node?.Algorithm) ? "选择算法" : node.Algorithm;
 
-    private void Select(TreeViewItem? item)
+    private void Select(TreeViewItem? item, IReadOnlyList<InspectionRegion>? selection = null)
     {
         _selected = item?.Tag as Node;
         var region = _selected?.Region;
@@ -204,7 +210,14 @@ internal sealed class DetectionWorkspace : UserControl
             algorithm is not null && item is not null ? PropertyFields(algorithm, item) : null;
         if (!_editor)
         {
-            _image.ShowInspectionRegions(_roots.Select(root => root.Region!).ToArray(), currentRegion?.Region);
+            selection ??= currentRegion?.Region is { } r ? [r] : [];
+            _image.ShowInspectionRegions(_roots.Select(root => root.Region!).ToArray(), selection);
+            _status.Text = selection.Count switch
+            {
+                0 => "Ctrl 点选或拖框可多选区域。",
+                1 => $"{selection[0].Name} · 拖动框内移动，拖动边角缩放，Delete 删除。",
+                _ => $"已选 {selection.Count} 个区域，可拖动或按 Delete 删除。"
+            };
         }
     }
 
@@ -324,9 +337,20 @@ internal sealed class DetectionWorkspace : UserControl
         RefreshTree(clone);
     }
 
-    private async void Delete()
+    private void Delete() => DeleteNode(_selected);
+
+    private void DeleteRegions(IReadOnlyCollection<InspectionRegion> regions)
     {
-        if (_selected is not { } selected || !await Ui.Confirm(TopLevel.GetTopLevel(_tree) as Window ?? Ui.Owner(this),
+        var remove = regions.ToHashSet();
+        int count = _roots.RemoveAll(root => root.Region is { } region && remove.Contains(region));
+        RefreshTree(clearSelection: true);
+        _status.Text = $"已删除 {count} 个区域。";
+    }
+
+    private async void DeleteNode(Node? selected)
+    {
+        if (selected is null) return;
+        if (selected.Region is null && !await Ui.Confirm(TopLevel.GetTopLevel(_tree) as Window ?? Ui.Owner(this),
             "删除节点", $"删除“{selected.Name}”及其子节点？")) return;
         Siblings(selected, _roots)?.Remove(selected);
         RefreshTree();
@@ -473,6 +497,7 @@ internal sealed class DetectionWorkspace : UserControl
 
     private void OnImageChanged()
     {
+        _reference = null;
         _roots.Clear();
         _nextRoi = _nextMark = 1;
         _drawRoi.IsEnabled = _drawMark.IsEnabled = true;
@@ -506,17 +531,27 @@ internal sealed class DetectionWorkspace : UserControl
         RefreshTree(node);
     }
 
-    private void PickRegion(InspectionRegion? region)
+    private void PickRegions(IReadOnlyList<InspectionRegion> regions)
     {
-        _tree.SelectedItem = _tree.Items.OfType<TreeViewItem>()
-            .FirstOrDefault(item => region is not null && item.Tag is Node node && ReferenceEquals(node.Region, region));
+        var primary = regions.LastOrDefault();
+        var item = _tree.Items.OfType<TreeViewItem>().FirstOrDefault(entry =>
+            primary is not null && entry.Tag is Node node && node.Region == primary);
+        _selectingFromCanvas = true;
+        try { _tree.SelectedItem = item; }
+        finally { _selectingFromCanvas = false; }
+        Select(item, regions);
     }
 
-    private void UpdateRegion(InspectionRegion region, PixelRect bounds)
+    private void UpdateRegions(IReadOnlyDictionary<InspectionRegion, PixelRect> changes)
     {
-        if (_roots.Find(root => ReferenceEquals(root.Region, region)) is not { } node) return;
-        node.Region = region with { Bounds = bounds };
-        Select(_tree.SelectedItem as TreeViewItem);
+        var moved = new List<InspectionRegion>();
+        foreach (var root in _roots)
+        {
+            if (root.Region is not { } region || !changes.TryGetValue(region, out var bounds)) continue;
+            root.Region = region with { Bounds = bounds };
+            moved.Add(root.Region);
+        }
+        Select(_tree.SelectedItem as TreeViewItem, moved);
     }
 
     private void Preview()
@@ -531,7 +566,7 @@ internal sealed class DetectionWorkspace : UserControl
         for (WindowBase? window = Ui.Owner(this); window is not null; window = (window as Window)?.Owner)
         {
             if (window is not MainWindow main) continue;
-            main.ShowDetectionWorkspace();
+            main.ShowAiProgramming();
             break;
         }
     }
