@@ -4,20 +4,26 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
+using AvaloniaFrontend.Models;
 
 namespace AvaloniaFrontend.Controls;
 
 internal sealed class ImageViewer : UserControl
 {
-    private readonly Viewport _viewport = new();
+    private readonly Viewport _viewport;
     private readonly TextBlock _size = Ui.Label("");
     private readonly TextBlock _position = Ui.Label("");
     private readonly TextBlock _channels = Ui.Label("");
     private readonly TextBlock _value = Ui.Label("");
     private static readonly FilePickerFileType Png = new("PNG 图像") { Patterns = ["*.png"] };
 
-    public ImageViewer(bool tools = false, bool status = true, bool contextMenu = true)
+    public ImageViewer(bool tools = false, bool status = true, bool contextMenu = true, bool inspectionRegions = false)
     {
+        _viewport = new Viewport(inspectionRegions);
+        _viewport.InspectionRegionDrawn += (kind, bounds) => InspectionRegionDrawn?.Invoke(kind, bounds);
+        _viewport.InspectionRegionPicked += region => InspectionRegionPicked?.Invoke(region);
+        _viewport.InspectionRegionEdited += (region, bounds) => InspectionRegionEdited?.Invoke(region, bounds);
+        _viewport.InspectionDrawingEnded += () => InspectionDrawingEnded?.Invoke();
         _viewport.PointerMoved += (_, e) =>
         {
             var point = _viewport.ImagePoint(e.GetPosition(_viewport));
@@ -50,6 +56,18 @@ internal sealed class ImageViewer : UserControl
         Content = Ui.Frame(null, _viewport, bottom);
     }
 
+    public Func<Task<bool>>? ConfirmImageReplacement { get; set; }
+    public event Action? ImageChanged;
+    public event Action<InspectionRegionKind, PixelRect>? InspectionRegionDrawn;
+    public event Action<InspectionRegion?>? InspectionRegionPicked;
+    public event Action<InspectionRegion, PixelRect>? InspectionRegionEdited;
+    public event Action? InspectionDrawingEnded;
+
+    public void DrawInspectionRegion(InspectionRegionKind kind) => _viewport.DrawInspectionRegion(kind);
+
+    public void ShowInspectionRegions(IReadOnlyList<InspectionRegion> regions, InspectionRegion? selected) =>
+        _viewport.ShowInspectionRegions(regions, selected);
+
     public bool HasImage => _viewport.Bitmap is not null;
     public bool ShowCross { set { _viewport.ShowCross = value; _viewport.InvalidateVisual(); } }
     public bool SetCross { set => _viewport.SetCross = value; }
@@ -73,6 +91,7 @@ internal sealed class ImageViewer : UserControl
     {
         try
         {
+            if (ConfirmImageReplacement is { } confirm && !await confirm()) return false;
             await using var stream = await file.OpenReadAsync();
             Load(stream);
             return true;
@@ -87,12 +106,14 @@ internal sealed class ImageViewer : UserControl
     public void Load(Stream stream)
     {
         var image = new Bitmap(stream);
+        _viewport.CancelInspectionDrawing();
         _viewport.Bitmap?.Dispose();
         _viewport.Bitmap = image;
         _viewport.Remove(true);
         _viewport.Fit();
         _size.Text = $"{image.PixelSize.Width} × {image.PixelSize.Height}";
         _channels.Text = "图像";
+        ImageChanged?.Invoke();
     }
 
     public async Task Save(bool capture, string? command = null)
@@ -119,17 +140,47 @@ internal sealed class ImageViewer : UserControl
     {
         private static readonly Pen CrossPen = new(Brushes.LightGreen);
         private static readonly Pen RoiPen = new(Brushes.DeepSkyBlue, 2);
+        private static readonly Pen MarkPen = new(Brushes.LightGreen, 2);
         private static readonly Pen SelectionPen = new(Brushes.Gold, 2);
+        private static readonly Cursor InspectionCursor = new(StandardCursorType.Cross);
+        private static readonly Cursor MoveCursor = new(StandardCursorType.SizeAll);
+        private static readonly Cursor PanCursor = new(StandardCursorType.Hand);
+        private static readonly Cursor HorizontalResizeCursor = new(StandardCursorType.SizeWestEast);
+        private static readonly Cursor VerticalResizeCursor = new(StandardCursorType.SizeNorthSouth);
+        private static readonly Cursor DownRightResizeCursor = new(StandardCursorType.TopLeftCorner);
+        private static readonly Cursor UpRightResizeCursor = new(StandardCursorType.TopRightCorner);
+        private const double ResizeMargin = 6;
+        private readonly bool _inspectionRegions;
         private readonly List<(string Kind, Rect Rect)> _regions = [];
+        private IReadOnlyList<InspectionRegion> _inspectionOverlays = Array.Empty<InspectionRegion>();
+        private InspectionRegion? _selectedOverlay;
+        private InspectionRegionKind? _drawKind;
+        private IPointer? _regionPointer;
+        private Point _drawStart;
+        private PixelRect? _draft;
+        private InspectionRegionEdit? _edit;
         private readonly byte[] _pixel = new byte[4];
         private Vector _offset;
         private double _zoom = 1;
-        private Point _last;
+        private Point _panStart;
+        private Vector _panOffset;
+        private IPointer? _panPointer;
+        private MouseButton _panButton;
+        private bool _panMoved;
         private Point? _cross;
-        private bool _panning;
         private int _selected = -1;
 
-        public Viewport() { ClipToBounds = true; }
+        public Viewport(bool inspectionRegions)
+        {
+            ClipToBounds = true;
+            _inspectionRegions = inspectionRegions;
+            Focusable = inspectionRegions;
+        }
+
+        public event Action<InspectionRegionKind, PixelRect>? InspectionRegionDrawn;
+        public event Action<InspectionRegion?>? InspectionRegionPicked;
+        public event Action<InspectionRegion, PixelRect>? InspectionRegionEdited;
+        public event Action? InspectionDrawingEnded;
 
         public Bitmap? Bitmap { get; set; }
         public bool ShowCross { get; set; }
@@ -137,6 +188,37 @@ internal sealed class ImageViewer : UserControl
         public bool FlipX { get; set; }
         public bool FlipY { get; set; }
         public string Mode { get; set; } = "";
+
+        public void DrawInspectionRegion(InspectionRegionKind kind)
+        {
+            if (!_inspectionRegions || Bitmap is null) return;
+            CancelInspectionDrawing();
+            _drawKind = kind;
+            Cursor = InspectionCursor;
+            Focus();
+        }
+
+        public void CancelInspectionDrawing()
+        {
+            if (_drawKind is null && _edit is null) return;
+            bool drawing = _drawKind is not null;
+            var pointer = _regionPointer;
+            _regionPointer = null;
+            _drawKind = null;
+            _edit = null;
+            _draft = null;
+            ClearValue(CursorProperty);
+            pointer?.Capture(null);
+            InvalidateVisual();
+            if (drawing) InspectionDrawingEnded?.Invoke();
+        }
+
+        public void ShowInspectionRegions(IReadOnlyList<InspectionRegion> regions, InspectionRegion? selected)
+        {
+            _inspectionOverlays = regions;
+            _selectedOverlay = selected;
+            InvalidateVisual();
+        }
 
         private Rect ImageRect
         {
@@ -211,6 +293,18 @@ internal sealed class ImageViewer : UserControl
                     if (kind is "圆" or "椭圆") context.DrawEllipse(null, pen, drawn);
                     else context.DrawRectangle(null, pen, drawn);
                 }
+
+                foreach (var overlay in _inspectionOverlays)
+                {
+                    if (!ReferenceEquals(overlay, _selectedOverlay) && !ReferenceEquals(overlay, _edit?.Region))
+                        DrawInspectionOverlay(context, rect, overlay.Bounds, RegionPen(overlay.Kind));
+                }
+                if (_edit is { } edit)
+                    DrawInspectionOverlay(context, rect, _draft ?? edit.Region.Bounds, SelectionPen, handles: true);
+                else if (_selectedOverlay is { } selected)
+                    DrawInspectionOverlay(context, rect, selected.Bounds, SelectionPen, handles: true);
+                if (_draft is { } draft && _drawKind is { } drawKind)
+                    DrawInspectionOverlay(context, rect, draft, RegionPen(drawKind));
             }
             if (ShowCross)
             {
@@ -225,11 +319,45 @@ internal sealed class ImageViewer : UserControl
             base.OnPointerPressed(e);
             var point = e.GetCurrentPoint(this);
             var position = point.Position;
-            if (point.Properties.IsMiddleButtonPressed || (point.Properties.IsLeftButtonPressed && Mode == "平移"))
+            if (_regionPointer is not null || _panPointer is not null)
             {
-                _last = position;
-                _panning = true;
-                e.Pointer.Capture(this);
+                e.Handled = true;
+                return;
+            }
+            var button = point.Properties.PointerUpdateKind;
+            if (_inspectionRegions && button == PointerUpdateKind.LeftButtonPressed)
+            {
+                if (Bitmap is not null && _drawKind is not null)
+                {
+                    if (ImageRect.Contains(position))
+                    {
+                        _drawStart = InspectionPixel(position, clamp: true);
+                        _regionPointer = e.Pointer;
+                        e.Pointer.Capture(this);
+                    }
+                }
+                else if (Bitmap is not null && HitRegion(position) is { } hit)
+                {
+                    InspectionRegionPicked?.Invoke(hit.Region);
+                    _edit = new InspectionRegionEdit(hit.Region, hit.Edges, InspectionPixel(position));
+                    _regionPointer = e.Pointer;
+                    Cursor = EditCursor(hit.Edges);
+                    Focus();
+                    e.Pointer.Capture(this);
+                }
+                else if (Bitmap is not null)
+                {
+                    StartPan(e.Pointer, MouseButton.Left, position);
+                }
+                e.Handled = true;
+                return;
+            }
+            if (button == PointerUpdateKind.MiddleButtonPressed ||
+                (button == PointerUpdateKind.LeftButtonPressed && Mode == "平移"))
+            {
+                if (!_inspectionRegions || Bitmap is not null)
+                    StartPan(e.Pointer, button == PointerUpdateKind.MiddleButtonPressed ? MouseButton.Middle : MouseButton.Left, position);
+                if (_inspectionRegions) e.Handled = true;
             }
             else if (point.Properties.IsLeftButtonPressed)
             {
@@ -252,25 +380,212 @@ internal sealed class ImageViewer : UserControl
         protected override void OnPointerMoved(PointerEventArgs e)
         {
             base.OnPointerMoved(e);
-            if (!_panning) return;
             var position = e.GetPosition(this);
-            _offset += position - _last;
-            _last = position;
-            InvalidateVisual();
+            if (e.Pointer == _regionPointer)
+            {
+                _draft = _edit is { } edit
+                    ? edit.At(InspectionPixel(position), Bitmap!.PixelSize)
+                    : InspectionBounds(position);
+                InvalidateVisual();
+                e.Handled = true;
+                return;
+            }
+            if (e.Pointer == _panPointer)
+            {
+                var delta = position - _panStart;
+                _panMoved |= position != _panStart;
+                _offset = _panOffset + delta;
+                InvalidateVisual();
+                if (_inspectionRegions) e.Handled = true;
+                return;
+            }
+            UpdateInspectionCursor(position);
         }
 
         protected override void OnPointerReleased(PointerReleasedEventArgs e)
         {
             base.OnPointerReleased(e);
-            if (!_panning) return;
-            _panning = false;
+            var position = e.GetPosition(this);
+            if (e.Pointer == _regionPointer && e.InitialPressMouseButton == MouseButton.Left)
+            {
+                if (_edit is { } edit)
+                {
+                    var bounds = edit.At(InspectionPixel(position), Bitmap!.PixelSize);
+                    CancelInspectionDrawing();
+                    if (bounds != edit.Region.Bounds) InspectionRegionEdited?.Invoke(edit.Region, bounds);
+                }
+                else if (_drawKind is { } kind)
+                {
+                    var bounds = InspectionBounds(position);
+                    CancelInspectionDrawing();
+                    if (bounds.Width > 0 && bounds.Height > 0) InspectionRegionDrawn?.Invoke(kind, bounds);
+                }
+                UpdateInspectionCursor(position);
+                e.Handled = true;
+                return;
+            }
+            if (e.Pointer != _panPointer || e.InitialPressMouseButton != _panButton) return;
+            var finalDelta = position - _panStart;
+            bool clearSelection = _inspectionRegions && _panButton == MouseButton.Left && !_panMoved && position == _panStart;
+            _offset = _panOffset + finalDelta;
+            _panPointer = null;
             e.Pointer.Capture(null);
+            if (clearSelection) InspectionRegionPicked?.Invoke(null);
+            UpdateInspectionCursor(position);
+            InvalidateVisual();
+            if (_inspectionRegions) e.Handled = true;
         }
 
         protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
         {
             base.OnPointerWheelChanged(e);
-            Zoom(e.Delta.Y > 0 ? 1.25 : .8, e.GetPosition(this));
+            if (_regionPointer is null && _panPointer is null) Zoom(e.Delta.Y > 0 ? 1.25 : .8, e.GetPosition(this));
+        }
+
+        protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+        {
+            base.OnPointerCaptureLost(e);
+            if (e.Pointer == _regionPointer)
+            {
+                _regionPointer = null;
+                CancelInspectionDrawing();
+            }
+            if (e.Pointer == _panPointer)
+            {
+                _panPointer = null;
+                UpdateInspectionCursor(default);
+            }
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.Key != Key.Escape || (_drawKind is null && _edit is null)) return;
+            CancelInspectionDrawing();
+            e.Handled = true;
+        }
+
+        private void StartPan(IPointer pointer, MouseButton button, Point position)
+        {
+            _panPointer = pointer;
+            _panButton = button;
+            _panStart = position;
+            _panOffset = _offset;
+            _panMoved = false;
+            if (_inspectionRegions) Cursor = PanCursor;
+            pointer.Capture(this);
+        }
+
+        private void UpdateInspectionCursor(Point position)
+        {
+            if (!_inspectionRegions || Bitmap is null) return;
+            Cursor = _drawKind is not null ? InspectionCursor :
+                HitRegion(position) is { } hit ? EditCursor(hit.Edges) : PanCursor;
+        }
+
+        private (InspectionRegion Region, InspectionEdges Edges)? HitRegion(Point position)
+        {
+            var image = ImageRect;
+            if (image.Width <= 0) return null;
+            InspectionRegion? best = null;
+            InspectionEdges bestEdges = InspectionEdges.None;
+            bool bestContains = false;
+            long bestArea = long.MaxValue;
+            for (int index = _inspectionOverlays.Count - 1; index >= 0; index--)
+            {
+                var region = _inspectionOverlays[index];
+                var displayed = OverlayRect(image, region.Bounds);
+                if (!displayed.Inflate(ResizeMargin).Contains(position)) continue;
+
+                bool contains = displayed.Contains(position);
+                long area = (long)region.Bounds.Width * region.Bounds.Height;
+                if ((bestContains && !contains) || (contains == bestContains && area >= bestArea)) continue;
+
+                var horizontal = NearestEdge(position.X, displayed.X, displayed.Right, InspectionEdges.Left, InspectionEdges.Right);
+                var vertical = NearestEdge(position.Y, displayed.Y, displayed.Bottom, InspectionEdges.Top, InspectionEdges.Bottom);
+                var edges = horizontal | vertical;
+                if (!contains && edges == InspectionEdges.None) continue;
+
+                best = region;
+                bestEdges = edges;
+                bestContains = contains;
+                bestArea = area;
+            }
+            return best is not null ? (best, bestEdges) : null;
+        }
+
+        private static InspectionEdges NearestEdge(double value, double minimum, double maximum,
+            InspectionEdges start, InspectionEdges end)
+        {
+            double toStart = Math.Abs(value - minimum);
+            double toEnd = Math.Abs(value - maximum);
+            double margin = value >= minimum && value <= maximum ? Math.Min(ResizeMargin, (maximum - minimum) / 3) : ResizeMargin;
+            if (Math.Min(toStart, toEnd) > margin) return InspectionEdges.None;
+            return toStart <= toEnd ? start : end;
+        }
+
+        private static Cursor EditCursor(InspectionEdges edges) => edges switch
+        {
+            InspectionEdges.Left or InspectionEdges.Right => HorizontalResizeCursor,
+            InspectionEdges.Top or InspectionEdges.Bottom => VerticalResizeCursor,
+            (InspectionEdges.Left | InspectionEdges.Top) or (InspectionEdges.Right | InspectionEdges.Bottom) => DownRightResizeCursor,
+            (InspectionEdges.Right | InspectionEdges.Top) or (InspectionEdges.Left | InspectionEdges.Bottom) => UpRightResizeCursor,
+            _ => MoveCursor
+        };
+
+        private Point InspectionPixel(Point point, bool clamp = false)
+        {
+            var rect = ImageRect;
+            if (rect.Width == 0 || rect.Height == 0) return default;
+            var size = Bitmap!.PixelSize;
+            double x = (point.X - rect.X) / rect.Width * size.Width;
+            double y = (point.Y - rect.Y) / rect.Height * size.Height;
+            if (clamp)
+            {
+                x = Math.Clamp(x, 0, size.Width);
+                y = Math.Clamp(y, 0, size.Height);
+            }
+            return new Point(FlipX ? size.Width - x : x, FlipY ? size.Height - y : y);
+        }
+
+        private PixelRect InspectionBounds(Point end)
+        {
+            if (ImageRect.Width <= 0 || ImageRect.Height <= 0) return default;
+            var pixel = InspectionPixel(end, clamp: true);
+            int left = (int)Math.Round(Math.Min(_drawStart.X, pixel.X));
+            int top = (int)Math.Round(Math.Min(_drawStart.Y, pixel.Y));
+            int right = (int)Math.Round(Math.Max(_drawStart.X, pixel.X));
+            int bottom = (int)Math.Round(Math.Max(_drawStart.Y, pixel.Y));
+            return new PixelRect(left, top, right - left, bottom - top);
+        }
+
+        private static Pen RegionPen(InspectionRegionKind kind) => kind == InspectionRegionKind.Mark ? MarkPen : RoiPen;
+
+        private Rect OverlayRect(Rect displayedImage, PixelRect region)
+        {
+            var size = Bitmap!.PixelSize;
+            double x = FlipX ? size.Width - region.Right : region.X;
+            double y = FlipY ? size.Height - region.Bottom : region.Y;
+            double scale = displayedImage.Width / size.Width;
+            return new Rect(displayedImage.X + x * scale, displayedImage.Y + y * scale, region.Width * scale, region.Height * scale);
+        }
+
+        private void DrawInspectionOverlay(DrawingContext context, Rect displayedImage, PixelRect region, Pen pen, bool handles = false)
+        {
+            var frame = OverlayRect(displayedImage, region);
+            context.DrawRectangle(null, pen, frame);
+            if (!handles) return;
+            DrawHandle(frame.TopLeft);
+            DrawHandle(frame.TopRight);
+            DrawHandle(frame.BottomLeft);
+            DrawHandle(frame.BottomRight);
+            DrawHandle(new Point(frame.Center.X, frame.Y));
+            DrawHandle(new Point(frame.Center.X, frame.Bottom));
+            DrawHandle(new Point(frame.X, frame.Center.Y));
+            DrawHandle(new Point(frame.Right, frame.Center.Y));
+
+            void DrawHandle(Point center) =>
+                context.FillRectangle(Brushes.Gold, new Rect(center.X - 2.5, center.Y - 2.5, 5, 5));
         }
     }
 }

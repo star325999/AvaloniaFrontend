@@ -79,6 +79,31 @@
     <Style Selector="ToolChromeControl /template/ Button#PART_CloseButton">
       <Setter Property="ToolTip.Tip" Value="关闭" />
     </Style>
+    <Style Selector="DockControl.inspection-panels ToolChromeControl /template/ Button#PART_CloseButton">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="DockControl.inspection-panels ToolChromeControl /template/ Button#PART_MenuButton">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="DockControl.inspection-panels ToolChromeControl /template/ Grid#PART_Grip">
+      <Setter Property="DockProperties.IsDragArea" Value="False" />
+      <Setter Property="DockProperties.IsDropArea" Value="False" />
+      <Setter Property="DockProperties.IsDockTarget" Value="False" />
+    </Style>
+    <Style Selector="DockControl.inspection-panels ToolPinItemControl">
+      <Setter Property="PinContextMenu" Value="{x:Null}" />
+    </Style>
+    <Style Selector="DockControl.inspection-panels ToolPinItemControl /template/ Button">
+      <Setter Property="ContextMenu" Value="{x:Null}" />
+    </Style>
+    <Style Selector="DockControl.inspection-panels ToolPinItemControl /template/ Border">
+      <Setter Property="DockProperties.IsDragArea" Value="False" />
+      <Setter Property="DockProperties.IsDropArea" Value="False" />
+      <Setter Property="DockProperties.IsDockTarget" Value="False" />
+    </Style>
+    <Style Selector="DockControl.inspection-panels ToolTabStripItem">
+      <Setter Property="TabContextMenu" Value="{x:Null}" />
+    </Style>
     <Style Selector="Border.status">
       <Setter Property="Background" Value="{StaticResource CommandBrush}" />
       <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />

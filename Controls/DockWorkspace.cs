@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Dock.Avalonia.Controls;
@@ -20,17 +21,34 @@ internal sealed class DockWorkspace : DockControl
     private readonly RootDock _root;
     private readonly IDockable[] _panes;
     private readonly Dictionary<IDockable, MenuItem> _viewItems = [];
+    private TopLevel? _previewOwner;
 
     protected override Type StyleKeyOverride => typeof(DockControl);
 
     public DockWorkspace(string group, IDock layout, params IDockable[] panes)
+        : this(group, layout, fixedPanels: false, panes)
+    {
+    }
+
+    public DockWorkspace(string group, IDock layout, bool fixedPanels, params IDockable[] panes)
     {
         _panes = panes;
         _root = new RootDock
         {
-            Id = group, DockGroup = group, EnableGlobalDocking = true,
+            Id = group, DockGroup = group, EnableGlobalDocking = !fixedPanels,
             VisibleDockables = [layout], DefaultDockable = layout, ActiveDockable = layout
         };
+        if (fixedPanels)
+        {
+            Classes.Add("inspection-panels");
+            foreach (var dock in Descendants(_root))
+            {
+                dock.EnableGlobalDocking = false;
+                dock.CanDrag = false;
+                dock.CanDrop = false;
+                dock.CanFloat = false;
+            }
+        }
         foreach (var pane in panes) pane.DockGroup = group;
         DockProperties.SetDockGroup(this, group);
         Factory = _factory;
@@ -176,6 +194,33 @@ internal sealed class DockWorkspace : DockControl
     }
 
     public void CloseFloatingWindows() => _root.ExitWindows.Execute(null);
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (!Classes.Contains("inspection-panels")) return;
+        _previewOwner = TopLevel.GetTopLevel(this);
+        _previewOwner?.AddHandler(PointerPressedEvent, DismissPreviewOnOutsideClick, RoutingStrategies.Tunnel);
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        _previewOwner?.RemoveHandler(PointerPressedEvent, DismissPreviewOnOutsideClick);
+        _previewOwner = null;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void DismissPreviewOnOutsideClick(object? sender, PointerPressedEventArgs e)
+    {
+        if (_root.PinnedDock?.ActiveDockable is null || e.Source is not Visual source) return;
+        if (source.GetSelfAndVisualAncestors().Any(visual => visual switch
+            {
+                PinnedDockControl preview => ReferenceEquals(preview.DataContext, _root),
+                ToolPinItemControl tab => tab.DataContext is IDockable pane && _panes.Contains(pane),
+                _ => false
+            })) return;
+        _factory.HidePreviewingDockables(_root);
+    }
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
