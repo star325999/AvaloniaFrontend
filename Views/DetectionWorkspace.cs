@@ -101,12 +101,12 @@ internal sealed class DetectionWorkspace : UserControl
             _image.InspectionDrawingEnded += EndRegionDrawing;
             var imagePanel = Ui.Frame(Ui.Bar(Tool("选择图片", async () => await ChooseImage()), Tool("适应窗口", _image.Fit),
                 Tool("放大", () => _image.Zoom(1.25)), Tool("缩小", () => _image.Zoom(.8)), Ui.Divider(), _drawRoi, _drawMark), _image);
-            var tree = FixedPanel("tree", "检测树", treePanel);
-            var image = FixedPanel("image", "图像", imagePanel);
-            var properties = FixedPanel("properties", "属性/算法", propertyPanel);
-            var parameters = FixedPanel("parameters", "参数", parameterPanel);
-            var thresholds = FixedPanel("thresholds", "阈值", thresholdPanel);
-            var results = FixedPanel("results", "结果", resultPanel);
+            var tree = DockWorkspace.FixedPanel("tree", "检测树", treePanel);
+            var image = DockWorkspace.FixedPanel("image", "图像", imagePanel);
+            var properties = DockWorkspace.FixedPanel("properties", "属性/算法", propertyPanel);
+            var parameters = DockWorkspace.FixedPanel("parameters", "参数", parameterPanel);
+            var thresholds = DockWorkspace.FixedPanel("thresholds", "阈值", thresholdPanel);
+            var results = DockWorkspace.FixedPanel("results", "结果", resultPanel);
             var details = DockWorkspace.Split(Dock.Model.Core.Orientation.Vertical,
                 DockWorkspace.Tools(properties, Alignment.Right, .4),
                 DockWorkspace.Tools(parameters, Alignment.Right, .3),
@@ -130,6 +130,7 @@ internal sealed class DetectionWorkspace : UserControl
         // Detach the previous draft before ImageChanged clears the active reference.
         _roots = [];
         _image.Load(stream);
+        _recipe = program.Name;
         _reference = program.Reference;
         _roots = program.Roots;
         _nextRoi = program.NextRoi;
@@ -139,6 +140,7 @@ internal sealed class DetectionWorkspace : UserControl
 
     internal ChipProgram ReadProgram() => new()
     {
+        Name = _recipe,
         Reference = _reference,
         CanvasSize = _image.ImageSize,
         Roots = _roots,
@@ -148,15 +150,6 @@ internal sealed class DetectionWorkspace : UserControl
 
     internal void CloseFloatingWindows() => _dock?.CloseFloatingWindows();
 
-    private static IDockable FixedPanel(string id, string title, Control content)
-    {
-        var tool = DockWorkspace.Tool(id, title, content);
-        tool.CanClose = false;
-        tool.CanFloat = false;
-        tool.CanDrag = false;
-        tool.CanDrop = false;
-        return tool;
-    }
 
     private static TabItem Tab(string title, Control content) => new() { Header = title, Content = content };
     private static Button Tool(string label, Action action) => Ui.Button(label, action, true);

@@ -42,6 +42,7 @@ internal sealed class ProgramNode(string name, string algorithm, string type = "
 
 internal sealed class ChipProgram
 {
+    public string Name = "默认配方";
     public PixelSize CanvasSize;
     public byte[]? Reference;
     public List<ProgramNode> Roots = [];
@@ -50,7 +51,7 @@ internal sealed class ChipProgram
 
     public ChipProgram Copy() => new()
     {
-        Reference = Reference, CanvasSize = CanvasSize, Roots = Roots.Select(node => node.Copy()).ToList(),
+        Name = Name, Reference = Reference, CanvasSize = CanvasSize, Roots = Roots.Select(node => node.Copy()).ToList(),
         NextRoi = NextRoi, NextMark = NextMark
     };
 }
@@ -58,11 +59,11 @@ internal sealed class ChipProgram
 internal sealed class TrayChip(int id, PixelRect bounds)
 {
     public int Id { get; } = id;
-    public string Label => $"拼版 {Id:00}";
+    public string Label { get; set; } = $"拼版 {id:00}";
     public PixelRect Bounds = bounds;
     public bool Masked;
     public ChipProgram? OwnProgram;
-    public TrayChip Copy() => new(Id, Bounds) { Masked = Masked, OwnProgram = OwnProgram?.Copy() };
+    public TrayChip Copy() => new(Id, Bounds) { Label = Label, Masked = Masked, OwnProgram = OwnProgram?.Copy() };
 }
 
 internal sealed class InspectionPlan

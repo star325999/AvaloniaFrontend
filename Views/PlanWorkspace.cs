@@ -13,6 +13,7 @@ namespace AvaloniaFrontend.Views;
 
 internal sealed class PlanWorkspace : UserControl
 {
+    internal const string DockGroup = "plan-workspace";
     private readonly DeviceControlViewModel _device;
     private readonly CaptureWorkspace _capture;
     private readonly DetectionWorkspace _program = new();
@@ -21,6 +22,10 @@ internal sealed class PlanWorkspace : UserControl
     private readonly TextBlock _hint = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _programContext = Ui.Label("");
     private readonly Grid _body = new();
+    private readonly Grid _imageHost = new();
+    private readonly Grid _savedImage = new();
+    private readonly ChipPropertiesView _properties = new();
+    private bool Capturing => _imageHost.Children.Contains(_capture);
     private Control? _page;
     private readonly ComboBox _chips = new() { HorizontalAlignment = HorizontalAlignment.Stretch, PlaceholderText = "选择拼版" };
     private readonly NumericUpDown _x = Number(44, 0), _y = Number(41, 0), _width = Number(112, 1), _height = Number(90, 1);
@@ -41,7 +46,7 @@ internal sealed class PlanWorkspace : UserControl
     private bool _sync;
     public Guid DraftId => _plan.Id;
     private bool _modified;
-    public bool HasChanges => _pendingImage is not null || _modified || _page == _chipPage || _name.Text?.Trim() != _plan.Name ||
+    public bool HasChanges => _pendingImage is not null || _modified || _properties.HasEdits || _page == _chipPage || _name.Text?.Trim() != _plan.Name ||
         !_device.Points.Select(p => (p.First, p.Second)).SequenceEqual(_plan.Points);
     public event Action<InspectionPlan>? Saved;
 
@@ -49,10 +54,12 @@ internal sealed class PlanWorkspace : UserControl
     {
         _device = device;
         _capture = new(camera, device, AcceptPhoto, () => ShowLayout());
+        _properties.Applied += Changed;
         _save = Ui.Button("保存方案", Save);
         _save.Classes.Add("primary");
         _mask = Ui.Button("屏蔽检测", () =>
         {
+            if (!_properties.Apply()) return;
             bool mask = _selectedChips.Any(chip => !chip.Masked);
             foreach (var chip in _selectedChips) chip.Masked = mask;
             Changed();
@@ -60,8 +67,9 @@ internal sealed class PlanWorkspace : UserControl
         });
         _independent = Ui.Button("复制为独立程序", () =>
         {
-            if (_selected is not { OwnProgram: null } c) return;
+            if (_selected is not { OwnProgram: null } c || !_properties.Apply()) return;
             c.OwnProgram = _plan.Shared.Copy();
+            c.OwnProgram.Name = $"{c.Label} 配方";
             Changed();
             Hint($"{c.Label}已使用独立程序。");
         });
@@ -70,7 +78,13 @@ internal sealed class PlanWorkspace : UserControl
         _earlier = Ui.Button("提前", () => Move(-1));
         _later = Ui.Button("延后", () => Move(1));
         _apply = Ui.Button("应用阵列", ApplyArray);
-        _draw = Ui.Button("手动画框", () => { ClearPreview(); _layout.DrawInspectionRegion(InspectionRegionKind.Roi); Hint("在整图上拖动鼠标框选一颗芯片。"); });
+        _draw = Ui.Button("手动画框", () =>
+        {
+            if (!_properties.Apply()) return;
+            ClearPreview();
+            _layout.DrawInspectionRegion(InspectionRegionKind.Roi);
+            Hint("在整图上拖动鼠标框选一颗芯片。");
+        });
         _layout.InspectionRegionDrawn += (_, rect) => { _selected = _plan.Add(rect); Changed(); };
         _layout.RegionsPicked += regions => SelectChips(regions.Select(r => _overlays[r]));
         _layout.RegionOpened += r => { if (_overlays.TryGetValue(r, out var chip)) { SelectChips([chip]); OpenChip(); } };
@@ -121,7 +135,25 @@ internal sealed class PlanWorkspace : UserControl
                 Ui.Row(Ui.Button("拍摄整图", BeginCapture), Ui.Button("从文件导入", async () => await ImportImage())) } }
         };
         _chipPage = Ui.Frame(Ui.Bar(Ui.Button("返回整图", () => { CommitProgram(); ShowLayout(refresh: false); }), _programContext), _program);
-        _overview = Ui.Split(new Grid { Children = { canvas, _empty } }, new ScrollViewer { Content = _editing }, "*", "335");
+        _savedImage.Children.Add(canvas);
+        _savedImage.Children.Add(_empty);
+        _imageHost.Children.Add(_savedImage);
+        var controls = new DeviceControlView { DataContext = device };
+        controls.ShowCapturePoints();
+        var cameraSettings = _capture.PlanCameraSettings!;
+        cameraSettings.IsVisible = false;
+        var edit = DockWorkspace.FixedPanel("plan-edit", "编辑", new ScrollViewer { Content = _editing });
+        var properties = DockWorkspace.FixedPanel("plan-properties", "属性", _properties);
+        var image = DockWorkspace.FixedPanel("plan-image", "整图", _imageHost);
+        var equipment = DockWorkspace.FixedPanel("plan-device", "设备控制", Ui.Frame(cameraSettings, controls));
+        var left = DockWorkspace.Split(Dock.Model.Core.Orientation.Vertical,
+            DockWorkspace.Tools(edit, Dock.Model.Core.Alignment.Left, .56),
+            DockWorkspace.Tools(properties, Dock.Model.Core.Alignment.Left, .44));
+        left.Proportion = .25;
+        var panes = DockWorkspace.Split(Dock.Model.Core.Orientation.Horizontal, left,
+            DockWorkspace.Tools(image, Dock.Model.Core.Alignment.Left, .46),
+            DockWorkspace.Tools(equipment, Dock.Model.Core.Alignment.Right, .29));
+        _overview = new DockWorkspace(DockGroup, panes, fixedPanels: true, edit, properties, image, equipment);
         _replaceBar = Ui.Bar(Ui.Label("替换整图将清除草稿中的拼版和AI程序。"),
             Ui.Button("确认替换", ApplyReplacement), Ui.Button("保留原图", CancelReplacement));
         _replaceBar.IsVisible = false;
@@ -170,8 +202,11 @@ internal sealed class PlanWorkspace : UserControl
 
     private void BeginCapture()
     {
-        SwitchPage(_capture);
-        _save.IsEnabled = false;
+        if (Capturing || !_properties.Apply()) return;
+        _savedImage.IsVisible = false;
+        _capture.PlanCameraSettings!.IsVisible = true;
+        _imageHost.Children.Add(_capture);
+        _save.IsEnabled = _editing.IsEnabled = _properties.IsEnabled = false;
         _capture.BeginLive();
         Hint("调整光源和点位后拍摄，确认后应用到当前方案。");
     }
@@ -237,14 +272,13 @@ internal sealed class PlanWorkspace : UserControl
         _pendingImage = null;
         _replaceBar.IsVisible = false;
         _body.IsEnabled = true;
-        _save.IsEnabled = _page != _capture;
+        _save.IsEnabled = !Capturing;
     }
 
     private void SwitchPage(Control next)
     {
         if (_page == next) return;
-        if (_page == _capture) _body.Children.Remove(_capture);
-        else if (_page is not null) _page.IsVisible = false;
+        if (_page is not null) _page.IsVisible = false;
         if (!_body.Children.Contains(next)) _body.Children.Add(next);
         next.IsVisible = true;
         _page = next;
@@ -252,20 +286,35 @@ internal sealed class PlanWorkspace : UserControl
 
     private void ShowLayout(bool refresh = true)
     {
-        if (_page == _capture) _capture.ClearStill();
+        if (Capturing)
+        {
+            _capture.ClearStill();
+            _imageHost.Children.Remove(_capture);
+            _savedImage.IsVisible = true;
+            _capture.PlanCameraSettings!.IsVisible = false;
+        }
         SwitchPage(_overview);
-        _save.IsEnabled = true;
+        _save.IsEnabled = _properties.IsEnabled = true;
         if (refresh)
         {
             _preview.Clear();
             Refresh();
         }
+        else _properties.ShowSelection(_plan, _selected, _selectedChips.Count);
         Hint(_plan.Image is null ? "先拍摄或导入整图，再定义拼版。" : "双击拼版进入AI编程。Ctrl 点选或拖框可多选，Delete 删除选中项。");
     }
 
     private void SelectChips(IEnumerable<TrayChip> chips)
     {
         var picked = chips.ToList();
+        if (!_properties.Apply())
+        {
+            _sync = true;
+            _chips.SelectedIndex = _selected is null ? -1 : _plan.Chips.IndexOf(_selected);
+            _sync = false;
+            ShowSelection();
+            return;
+        }
         bool hadPreview = _preview.Count > 0;
         _preview.Clear();
         _selectedChips.Clear();
@@ -310,6 +359,7 @@ internal sealed class PlanWorkspace : UserControl
             _width.Value = c.Bounds.Width; _height.Value = c.Bounds.Height;
         }
         _sync = false;
+        _properties.ShowSelection(_plan, _selected, _selectedChips.Count);
         _empty.IsVisible = _plan.Image is null;
         _editing.IsEnabled = _draw.IsEnabled = _plan.Image is not null;
         _apply.IsEnabled = _preview.Count > 0;
@@ -356,6 +406,7 @@ internal sealed class PlanWorkspace : UserControl
     private void AddExact()
     {
         var valid = InspectionPlan.ArrayBounds(EnteredBox(), _plan.Size, 1, 1, 0, 0);
+        if (!_properties.Apply()) return;
         if (valid.Count == 0) { Hint("拼版超出整图边界，请调整起点或宽高。"); return; }
         if (_plan.Chips.Any(c => c.Bounds == valid[0])) { Hint("这个位置已经有相同的拼版。"); return; }
         _selected = _plan.Add(valid[0]);
@@ -364,7 +415,9 @@ internal sealed class PlanWorkspace : UserControl
 
     private void PreviewArray()
     {
-        _preview = InspectionPlan.ArrayBounds(EnteredBox(), _plan.Size, Value(_rows), Value(_columns), Value(_gapX), Value(_gapY));
+        var proposed = InspectionPlan.ArrayBounds(EnteredBox(), _plan.Size, Value(_rows), Value(_columns), Value(_gapX), Value(_gapY));
+        if (!_properties.Apply()) return;
+        _preview = proposed;
         if (_preview.Count == 0) Hint("阵列须位于图内，总数最多 1000 个。请检查行列数、起点、尺寸和净间距。");
         else
         {
@@ -378,7 +431,7 @@ internal sealed class PlanWorkspace : UserControl
 
     private void ApplyArray()
     {
-        if (_preview.Count == 0) return;
+        if (!_properties.Apply() || _preview.Count == 0) return;
         var added = _preview.Select(_plan.Add).ToList();
         _selected ??= added[0];
         Changed();
@@ -387,13 +440,14 @@ internal sealed class PlanWorkspace : UserControl
 
     private void Sort(bool snake)
     {
+        if (!_properties.Apply()) return;
         _plan.Sort(snake);
         Changed();
         Hint(snake ? "已按蛇形顺序排列。" : "已按从上到下、从左到右的顺序排列。");
     }
     private void Move(int offset)
     {
-        if (_selected is null) return;
+        if (_selected is null || !_properties.Apply()) return;
         int from = _plan.Chips.IndexOf(_selected), to = from + offset;
         if (to < 0 || to >= _plan.Chips.Count) return;
         _plan.Chips.RemoveAt(from);
@@ -404,10 +458,10 @@ internal sealed class PlanWorkspace : UserControl
 
     private void OpenChip()
     {
-        if (_selected is not { } c || _plan.Image is null) return;
+        if (_selected is not { } c || _plan.Image is null || !_properties.Apply()) return;
         var program = c.OwnProgram ?? _plan.Shared;
         _program.LoadProgram(program, program.Reference ?? PreviewCamera.Crop(_plan.Image, c.Bounds, program.CanvasSize));
-        _programContext.Text = $"{c.Label}  ›  AI编程 · {(c.OwnProgram is null ? "共享程序" : "独立程序")}";
+        _programContext.Text = $"{c.Label}  ›  AI编程 · {program.Name}（{(c.OwnProgram is null ? "共享程序" : "独立程序")}）";
         SwitchPage(_chipPage);
         _modified = true;
         Hint(c.OwnProgram is null ? "编辑共享程序，所有使用该程序的拼版同步生效。" : $"独立程序仅应用到{c.Label}。");
@@ -415,7 +469,7 @@ internal sealed class PlanWorkspace : UserControl
 
     private void CommitProgram()
     {
-        if (_page == _overview || _page == _capture || _selected is null) return;
+        if (_page != _chipPage || _selected is null) return;
         var program = _program.ReadProgram();
         if (_selected.OwnProgram is null) _plan.Shared = program;
         else _selected.OwnProgram = program;
@@ -425,6 +479,7 @@ internal sealed class PlanWorkspace : UserControl
     {
         if (string.IsNullOrWhiteSpace(_name.Text) || _plan.Image is null || _plan.Chips.Count == 0)
         { Hint("保存前请填写方案名称、载入整图并添加至少一个拼版。"); return; }
+        if (_page == _overview && !_properties.Apply()) return;
         if (_device.Points.Any(p => p.InputError is not null || (p.IsCorner && (p.First.Length == 0) != (p.Second.Length == 0))))
         { Hint("请在整图拍摄中补全点位坐标，或将未使用的点位留空。"); return; }
         CommitProgram();

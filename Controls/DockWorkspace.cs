@@ -79,6 +79,12 @@ internal sealed class DockWorkspace : DockControl
     public static Tool Tool(string id, string title, Control content) => new()
         { Id = id, Title = title, Context = content };
 
+    public static Tool FixedPanel(string id, string title, Control content) => new()
+    {
+        Id = id, Title = title, Context = content,
+        CanClose = false, CanFloat = false, CanDrag = false, CanDrop = false
+    };
+
     public static DocumentDock Documents(IDockable active, params IDockable[] panes) => new()
     {
         VisibleDockables = [.. panes], ActiveDockable = active, DefaultDockable = active,

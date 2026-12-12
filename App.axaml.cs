@@ -25,7 +25,7 @@ public sealed partial class App : Application
             DispatcherTimer.RunOnce(() =>
             {
                 if (tab.IsPointerOver && tab.DataContext is IDockable { Factory: { } factory } pane &&
-                    pane.DockGroup != DetectionWorkspace.DockGroup &&
+                    pane.DockGroup != DetectionWorkspace.DockGroup && pane.DockGroup != PlanWorkspace.DockGroup &&
                     factory.FindRoot(pane)?.PinnedDock?.ActiveDockable != pane)
                     factory.PreviewPinnedDockable(pane);
             }, TimeSpan.FromMilliseconds(230)));
