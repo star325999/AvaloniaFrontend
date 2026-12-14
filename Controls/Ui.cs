@@ -34,18 +34,28 @@ internal static class Ui
         return button;
     }
 
-    public static Button Icon(string text, string image, Action action)
+    public static Bitmap IconBitmap(string image)
     {
         if (!Icons.TryGetValue(image, out var bitmap))
         {
             using var stream = AssetLoader.Open(new Uri($"avares://AvaloniaFrontend/Assets/{image}.png"));
             Icons.Add(image, bitmap = new Bitmap(stream));
         }
+        return bitmap;
+    }
+
+    public static Button Icon(string text, string image, Action action, int size = 17)
+    {
         var button = Button(text, action, tool: true);
-        button.Content = new Image { Source = bitmap, Width = 17, Height = 17 };
-        ToolTip.SetTip(button, text);
-        AutomationProperties.SetName(button, text);
+        button.Content = new Image { Source = IconBitmap(image), Width = size, Height = size };
+        Tip(button, text);
         return button;
+    }
+
+    public static void Tip(Control control, string text)
+    {
+        ToolTip.SetTip(control, text);
+        AutomationProperties.SetName(control, text);
     }
 
     public static MenuItem Item(string header, Action? action = null)

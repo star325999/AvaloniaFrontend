@@ -17,6 +17,11 @@ internal sealed class PreviewCamera : IDisposable
     public int Exposure { get; set; } = 10000;
     public bool MirrorX { get; set; }
     public bool MirrorY { get; set; }
+    public int Gain { get; set; }
+    private int _frameCount;
+    private DateTime _fpsStamp = DateTime.UtcNow;
+    private double _fps;
+    public double Fps => _fps;
     public Bitmap? Frame { get; private set; }
     public event Action? Changed;
     public event Action? LiveChanged;
@@ -35,12 +40,19 @@ internal sealed class PreviewCamera : IDisposable
 
     public void Stop()
     {
+        _fps = 0;
+        _frameCount = 0;
+        _fpsStamp = DateTime.UtcNow;
         if (Live) { _timer.Stop(); LiveChanged?.Invoke(); }
         Changed?.Invoke();
     }
 
     public void Refresh()
     {
+        _frameCount++;
+        var now = DateTime.UtcNow;
+        double elapsed = (now - _fpsStamp).TotalSeconds;
+        if (elapsed >= 1) { _fps = _frameCount / elapsed; _frameCount = 0; _fpsStamp = now; }
         var old = Frame;
         Frame = DrawTray();
         Changed?.Invoke();

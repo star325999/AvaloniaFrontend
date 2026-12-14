@@ -16,11 +16,19 @@ internal sealed class ImageViewer : UserControl
     private readonly TextBlock _position = Ui.Label("");
     private readonly TextBlock _channels = Ui.Label("");
     private readonly TextBlock _value = Ui.Label("");
+    private readonly StackPanel _statusRow;
     private static readonly FilePickerFileType Png = new("PNG 图像") { Patterns = ["*.png"] };
+
+    public StackPanel StatusRow => _statusRow;
 
     public ImageViewer(bool tools = false, bool status = true, bool contextMenu = true, bool inspectionRegions = false)
     {
         _viewport = new Viewport(inspectionRegions);
+        _statusRow = new StackPanel
+        {
+            Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 24,
+            Children = { _size, _position, _value, _channels }
+        };
         _viewport.InspectionRegionDrawn += (kind, bounds) => InspectionRegionDrawn?.Invoke(kind, bounds);
         _viewport.RegionsPicked += region => RegionsPicked?.Invoke(region);
         _viewport.RegionsEdited += changes => RegionsEdited?.Invoke(changes);
@@ -49,11 +57,7 @@ internal sealed class ImageViewer : UserControl
                 Ui.Button("圆", () => _viewport.Mode = "圆", true, "○"), Ui.Button("椭圆", () => _viewport.Mode = "椭圆", true, "⬭"),
                 Ui.Button("删除选中项", () => _viewport.Remove(false), true, "×"), Ui.Button("删除所有", () => _viewport.Remove(true), true, "⌫"), sets));
         }
-        if (status) bottom.Children.Add(Ui.Status(new StackPanel
-        {
-            Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 24,
-            Children = { _size, _position, _value, _channels }
-        }));
+        if (status) bottom.Children.Add(Ui.Status(_statusRow));
         Content = Ui.Frame(null, _viewport, bottom);
     }
 
